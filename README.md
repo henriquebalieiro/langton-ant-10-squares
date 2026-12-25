@@ -15,7 +15,7 @@ offroad-ant may well have found theirs even earlier. We found number 15 at 13:01
 around 18:57 UTC the same day. All seventeen are different from those two. All nineteen begin with the same three squares,
 in the order in which the ant reaches them: (2,0) (3,3) (-2,1).
 
-Starts 1 to 16 were posted here on 25 December 2026 at 18:44 UTC. Start 17 was added later.
+Starts 1 to 16 were posted here on 25 December 2026 at 18:44 UTC, and start 17 at 22:16 UTC.
 
 **What is new in the spirals.** The ant builds straight walls and joins them with connecting pieces. In starts 1 to 16, one of those pieces
 contains the same stretch of 119 turns, once per double lap:
