@@ -1,39 +1,53 @@
-# Langton's ant: a start with nine black squares
+# Langton's ant: new starts with nine and ten black squares
 
-Henrique Balieiro, 26 December 2026
-
-From these nine black squares, Langton's ant never builds the highway:
-
-    (-2,1) (3,4) (4,4) (5,5) (4,7) (7,11) (6,11) (5,8) (2,7)
-
-Found on 26 December 2026 at 03:12 UTC and posted here at 03:22 UTC. The proof is checked by Lean 4 ([`lean/Nine.lean`](lean/Nine.lean)) and by `prove.py`:
-
-    python3 prove.py "-2,1 3,4 4,4 5,5 4,7 7,11 6,11 5,8 2,7"
-
-This is not a record. Bartosz Naskręcki published a start with nine black squares before us, on 26 December 2026 at 02:27 UTC ([public list](https://nasqret.github.io/langton/), read at 03:22 UTC).
-Our search used that start: we kept its first five squares, (-2,1) (3,4) (4,4) (5,5) (4,7), and tried ways to add the others. Seven of the nine squares are the same as there.
-The seventeen starts with ten black squares that we posted earlier are below.
-
----
-
-# Langton's ant: seventeen more starts with ten black squares
-
-Henrique Balieiro, 25 December 2026
+Henrique Balieiro, 25 and 26 December 2026
 
 Langton's ant turns right on a white square and left on a black one, flips the square and moves one step.
 From an empty board it ends up building the "highway", the same 104 turns repeated forever.
 In December 2026 Benjamin Gundersen found the first finite start from which it never does.
 
-These 17 starts have 10 black squares each, and from none of them does the ant ever build the highway.
+This page has two starts with 9 black squares and seventeen with 10. From none of them does the ant ever build the highway.
 Each has a proof checked by Lean 4.
 
-**This is a tie, not a record.** offroad-ant published the first two starts with 10 squares on 25 December 2026, at 10:31 UTC.
-We had found starts 1 to 14 on our own earlier that morning, between 07:41 and 07:58 UTC, and were still checking them.
-offroad-ant may well have found theirs even earlier. We found number 15 at 13:01 UTC, number 16 at 17:36 UTC and number 17
-around 18:57 UTC the same day. All seventeen are different from those two. All nineteen begin with the same three squares,
+**Nine squares.** Our two starts came up on 26 December 2026, at 03:12 and 03:17 UTC. [The first start with 9 squares](https://nasqret.github.io/langton/#9),
+by Bartosz Naskręcki, had been published at 02:27 UTC that day, and ours grew out of it: we kept its first five squares, in the order in which the ant reaches them,
+and searched for four others to add.
+
+**Ten squares.** We found starts 1 to 14 on our own on 25 December 2026, between 07:41 and 07:58 UTC, number 15 at 13:01 UTC, number 16 at 17:36 UTC
+and number 17 around 18:57 UTC. offroad-ant published the first two starts with 10 squares at 10:31 UTC that day, while we were still checking our first fourteen,
+and may well have found them even earlier. All seventeen are different from those two. All nineteen begin with the same three squares,
 in the order in which the ant reaches them: (2,0) (3,3) (-2,1).
 
+So both are ties, not records.
+
 Starts 1 to 16 were posted here on 25 December 2026 at 18:44 UTC, and start 17 at 22:16 UTC.
+Of the starts with 9 squares, number 1 was posted on 26 December at 03:22 UTC and number 2 at 03:37 UTC.
+
+In every list below, the ant starts at (0,0) facing north. x grows to the east, y to the north. The ant's own square is white.
+
+## Nine black squares
+
+```
+ 1  (-2,1) (3,4) (4,4) (5,5) (4,7) (7,11) (6,11) (5,8) (2,7)
+ 2  (-2,1) (3,4) (4,4) (5,5) (4,7) (5,10) (5,8) (2,7) (5,14)
+```
+
+`nine.txt` has the same list. The Lean proofs are `lean/Nine.lean` for number 1 and `lean/Nine2.lean` for number 2.
+We checked Naskręcki's own start with the same proofs in Python and in Lean, and both accept it.
+
+Both make the same spiral as Naskręcki's start: the same connecting pieces, 3,504 + 512·m steps in lap m, and 232 more black squares after each lap.
+Some of these pieces do not occur in any of our starts with 10 squares. Each of the two has seven squares in common with that start: two others take the place of (4,11) and (3,14).
+
+**How they were found.** The first five squares of Naskręcki's start are (-2,1) (3,4) (4,4) (5,5) (4,7). We added four squares to them in every way
+(at most 2,100 steps between one square and the next, none after step 5,100): 3.0 billion boards. That gave Naskręcki's start back and the two above, and nothing else.
+The other limits are those of [the search for 9](#the-search-for-9) below.
+
+**And with 8 or fewer?** We kept the first four squares of Naskręcki's start and added four others in every way, within the same limits: 4.5 billion boards.
+We also took the first five, six and seven squares of the 136 starts with at most 60 squares that we have, this one included,
+and added three, two and one: 0.3 billion boards. The same beginnings, cut shorter and completed to 7, 6, 5 and 4 squares, make another 1.0 billion.
+None of these boards avoids the highway. **This is not a proof that there is none.**
+
+## Ten black squares
 
 **What is new in the spirals.** The ant builds straight walls and joins them with connecting pieces. In starts 1 to 16, one of those pieces
 contains the same stretch of 119 turns, once per double lap:
@@ -49,9 +63,7 @@ Neither the stretch nor those two pieces appear in the first 40,000 steps of the
 (compared on 25 December). By their pieces, the seventeen spirals are of five kinds: starts 1, 2 and 10 to 13; starts 3 and 14; starts 4 to 7;
 starts 8, 9, 15 and 16; start 17.
 
-## The starts
-
-The ant starts at (0,0) facing north. x grows to the east, y to the north. The ant's own square is white.
+**The starts:**
 
 ```
  1  (2,0) (3,3) (-2,1) (7,-2) (7,-1) (4,7) (1,9) (10,-2) (12,-1) (12,0)
@@ -105,7 +117,7 @@ From step 14,329 on at the latest, the walk splits into double laps. Lap m reads
 
 where V is a block of 32 turns that carries the ant 4 squares along a wall, and the Wi are the connecting pieces.
 In starts 1 to 16, lap m takes 4,104 + 512·m steps and leaves 216 more black squares than there were. In start 17 it takes 4,144 + 512·m steps
-and leaves 232 more. Every lap starts 4 squares further out than the one before.
+and leaves 232 more. In the starts with 9 squares it takes 3,504 + 512·m steps and leaves 232 more. Every lap starts 4 squares further out than the one before.
 
 Now fold the board: pull everything outside a central band 4 squares inwards. The squares that each letter visits in lap m+1
 are exactly those that fold onto the squares it visits in lap m. Some squares do not match in colour under the fold,
@@ -113,7 +125,7 @@ and the ant never comes back to those. So it reads every lap correctly, and the 
 
 ## What was checked
 
-For all seventeen starts:
+For every start on this page:
 
 1. The finite check in Python (`prove.py`).
 2. The same argument in Lean 4, written from scratch.
@@ -122,7 +134,7 @@ For all seventeen starts:
 5. One billion steps forward and then undone: back at the exact start.
 6. Seven mirrored and turned copies: the same walk.
 7. Two billion turns predicted before they happen: all correct.
-8. Any one square removed, 170 boards in all: the highway comes back in every one.
+8. Any one square removed, 188 boards in all: the highway comes back in every one.
 9. 10 trillion steps with a simulator that remembers what it has already seen: position, direction and number of black squares
    agree with the formula. Start 1 went to 1 quadrillion steps.
 
@@ -132,12 +144,12 @@ And for the programs themselves:
 
 Only the first two say anything about "forever".
 
-**A second opinion.** Another AI agent (in Google Antigravity), on another computer, checked all seventeen starts in six ways with programs of its own
+**A second opinion.** Another AI agent (in Google Antigravity), on another computer, checked the seventeen starts with 10 squares in six ways with programs of its own
 in Java, Python and JavaScript: 100 million steps; the same walk with a second program; 10 million steps and back; one square removed;
 the 500th double lap predicted and then reached; and its own proof by induction. It was asked not to open our programs or results, and reports that it did not.
-All seventeen passed. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
+All seventeen passed. The starts with 9 squares are newer and have not had this check yet. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
 
-## How they were found
+## How the starts with 10 squares were found
 
 A black square only matters when the ant first steps on it, so a start can be built one square at a time.
 For starts 1 to 15 we kept the walks that looked like a spiral for longest and tried every next square on those.
@@ -149,11 +161,15 @@ That gave back the 17 starts we already knew and start 16, and nothing else.
 
 Then we added four squares to each of their six beginnings of six squares (at most 2,100 steps between one square and the next, none after step 5,100,
 and at most three of the four waits of 100 steps or more): 10.2 billion boards. That gave start 17 and 17 of the 18 starts we already knew.
-It missed offroad-ant's first start, where all four waits are long, so there may be more starts of that sort.
+It missed offroad-ant's first start, where all four waits are long. A last search tried exactly the boards that were left out,
+with all four waits long: 15.3 billion boards. It gave offroad-ant's first start and nothing else. So within these limits
+the 19 known starts with 10 squares are the only ones with these six beginnings.
 
 ## The search for 9
 
-We tested more than 6 billion boards with 9 squares and found none that avoids the highway. **This is not a proof that there is none.**
+On 25 December we tested more than 6 billion boards with 9 squares and found none that avoids the highway. A few hours later
+Bartosz Naskręcki published one. It was not among our boards, because it begins differently from the starts we knew.
+This is what we had tried:
 
 - 6.3 billion come from a search that is complete within limits. With start 17 included, the starts we know have 14 beginnings of eight squares,
   10 of seven, 6 of six and 5 of five, and we completed each of them to 9 squares in every way: one square up to step 20,000; two squares up to step 14,000, at most 8,000 steps apart;
@@ -164,13 +180,14 @@ We tested more than 6 billion boards with 9 squares and found none that avoids t
 
 The limits of the complete part: everything stays within 45 squares of the origin; no square is put in the way of a highway that has already repeated three times;
 and a board is dropped when, in the first 16,000 steps after its last square, 1,700 steps go by without a piece of straight wall.
-In the starts with up to 12 squares that we know, the longest such wait is 1,461 steps. A spiral that needs longer to begin, or of a quite different kind,
+In the starts with 10 to 12 squares that we knew by then, the longest such wait is 1,461 steps. A spiral that needs longer to begin, or of a quite different kind,
 would have been missed. The same limits hold for the two searches that gave starts 16 and 17.
 
 Notes that may save someone time:
 
-- Every start with at most 12 squares that we looked at (19 with 10 squares, 30 with 11, 36 with 12) begins with one of two triples,
+- Every start with at most 12 squares that we had looked at by 25 December (19 with 10 squares, 30 with 11, 36 with 12) begins with one of two triples,
   in the order in which the ant reaches them: (2,0) (3,3) (-2,1) or (2,0) (-2,1) (2,-3). The second comes from Peiyuan Cai's start.
+  The starts with 9 squares do not, and neither do four starts with 11 that offroad-ant has published since.
 - These two triples are special. Call a corner regular if the turns that join its two walls also occur in a proved spiral.
   Among the seven-square boards grown from six-square boards with one regular corner, about 1 in 200 to 1 in 500 had two in a row
   with these triples. In a random sample over all triples it was 1 in 3.4 million.
@@ -182,7 +199,8 @@ Notes that may save someone time:
 ## Thanks
 
 The folding argument is due to Benjamin Gundersen, its form with double laps to offroad-ant. We learned both from Peiyuan Cai's paper.
-The list of starts and the history are on [Bartosz Naskręcki's page](https://nasqret.github.io/langton/).
+Our starts with 9 squares grew out of the one that Bartosz Naskręcki published.
+The list of starts and the history are on [Naskręcki's page](https://nasqret.github.io/langton/).
 
 ## Author and use of AI
 
@@ -194,5 +212,5 @@ The proofs are checked by programs (Python and Lean).
 
 To cite this page:
 
-> Henrique Balieiro. *Langton's ant: seventeen more starts with ten black squares.* 25 December 2026.
+> Henrique Balieiro. *Langton's ant: new starts with nine and ten black squares.* 26 December 2026.
 > https://github.com/henriquebalieiro/langton-ant-10-squares
