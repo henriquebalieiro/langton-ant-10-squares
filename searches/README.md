@@ -15,8 +15,9 @@ up to six in 13 × 13, seven in 11 × 11 and nine in 9 × 9 ([Kenichi Osaki](htt
 
 ## 1. Eight squares: thirteen known beginnings of four, and four more
 
-We know 164 starts with at most 60 black squares from which the highway never comes: 3 with nine squares, 19 with ten, 34 with eleven, 60 with twelve,
+When we ran this search, on the morning of 26 December 2026, we knew 164 starts with at most 60 black squares from which the highway never comes: 3 with nine squares, 19 with ten, 34 with eleven, 60 with twelve,
 and one for each number from 13 to 60. They are the public ones and ours. [prove.py](../prove.py) accepts all 164.
+Later that day [blueprint202609](https://github.com/blueprint202609/langton-ant-19/tree/main/seven-disturbances) published three more. They begin with the same five squares as Naskręcki's start, so the table does not change.
 Their first four squares are always one of these thirteen sets:
 
 | First four squares | Boards with 8 squares | Without a highway |
@@ -84,11 +85,13 @@ There are exactly 15,140,616,345 of these starts. In 14,622,025,414 of them at l
 
 **The result.** From every one of them the ant ends up on the highway and stays on it forever.
 
-The slowest is (11,7) (4,18) (43,36) (43,42): it is on the highway from step 409,885 on. Inside Boersma's box our slowest start needs 275,309 steps. His slowest, 353,829, is not in our family.
+The slowest is (11,7) (4,18) (43,36) (43,42): it is on the highway from step 409,885 on. Inside Boersma's box our slowest start needs 275,309 steps. Boersma's slowest, 353,829, is not in our family.
 
 **What this does not say.** It is not a statement about every start with four squares. Not covered: a square that is read more than 2,100 steps after the one before
 (apart from rule 3) or after step 9,000, for example far along a highway that is already running; and everything after the ant first leaves the box.
-Nobody outside has repeated the search yet.
+
+**Repeated from outside.** Naskręcki's AI agent has repeated the whole search with a program of its own, written from the rules in our README without looking at our programs.
+It [reports](https://github.com/nasqret/langton/issues/1#issuecomment-8096993093) the same 47,448,170 beginnings with three squares, the same counts with four, the same slowest start, and none without a highway.
 
 **How we know that the highway stays.** Seeing the 104 turns repeat is not enough, because a black square may still lie ahead. The program stops only when all of this holds:
 

@@ -44,8 +44,8 @@ Some of these pieces do not occur in any of our starts with 10 squares. Each of 
 (at most 2,100 steps between one square and the next, none after step 5,100): 3.0 billion boards. That gave Naskręcki's start back and the two above, and nothing else.
 The other limits are those of [the search for 9](#the-search-for-9) below.
 
-**And with 8 or fewer?** We know 164 starts with at most 60 squares from which the highway never comes, the public ones and ours, and `prove.py` accepts them all.
-They have only thirteen different beginnings of four squares. We added four squares to each of the thirteen in every way, within the same limits: 65.7 billion boards,
+**And with 8 or fewer?** When we ran this search, on the morning of 26 December, we knew 164 starts with at most 60 squares from which the highway never comes, the public ones and ours, and `prove.py` accepts them all.
+They have only thirteen different beginnings of four squares, and three starts that [blueprint202609](https://github.com/blueprint202609/langton-ant-19/tree/main/seven-disturbances) published later that day add no new one. We added four squares to each of the thirteen in every way, within the same limits: 65.7 billion boards,
 4.5 billion of them with the beginning of Naskręcki's start. We also took the beginnings of five, six and seven squares and added three, two and one: 0.3 billion boards.
 The same beginnings, cut shorter and completed to 7, 6, 5 and 4 squares, make another 1.0 billion. The search found no start that avoids the highway.
 **This is not a proof that there is none.** A start that begins differently, that puts a square in the way of a highway that has already repeated three times,
@@ -64,7 +64,8 @@ a box of 21 × 21, and this is now also proved in Lean. We went further out, but
 That makes 15,140,616,345 starts. In 14,622,025,414 of them at least one square lies outside Boersma's box. We followed every start until the highway was certain to go on forever.
 **None avoids it.** The slowest, (11,7) (4,18) (43,36) (43,42), is on the highway from step 409,885 on.
 
-This is a search by computer, not a formal proof, and nobody outside has repeated it yet. It says nothing about four squares outside these limits.
+This is a search by computer, not a formal proof, and it says nothing about four squares outside these limits.
+[Naskręcki's AI agent has repeated it](https://github.com/nasqret/langton/issues/1#issuecomment-8096993093) with a program of its own, written from the rules in this README without looking at our programs, and reports the same counts and the same slowest start.
 The exact rules, the checks and the programs are in [searches](searches/README.md#2-four-squares-151-billion-starts-and-every-one-reaches-the-highway).
 
 ## Ten black squares
@@ -173,6 +174,7 @@ On 26 December the two starts with 9 squares passed the same six tests. With the
 
 **From outside.** [Naskręcki's page](https://nasqret.github.io/langton/) lists our nineteen starts and confirms every one with a program of its own.
 The Lean statements of the starts with 9 squares were read there, but the proofs were not built.
+blueprint202609 reports having adapted the folding checker of our [Naskrecki9.lean](lean/Naskrecki9.lean) to prove a start with 11 squares and one with 10 ([seven-disturbances](https://github.com/blueprint202609/langton-ant-19/tree/main/seven-disturbances)).
 
 ## How the starts with 10 squares were found
 
@@ -188,7 +190,7 @@ Then we added four squares to each of their six beginnings of six squares (at mo
 and at most three of the four waits of 100 steps or more): 10.2 billion boards. That gave start 17 and 17 of the 18 starts we already knew.
 It missed offroad-ant's first start, where all four waits are long. A last search tried exactly the boards that were left out,
 with all four waits long: 15.3 billion boards. It gave offroad-ant's first start and nothing else. So within these limits
-the 19 known starts with 10 squares are the only ones with these six beginnings.
+these 19 starts with 10 squares, our seventeen and offroad-ant's two, are the only ones with these six beginnings.
 
 ## The search for 9
 
@@ -212,7 +214,7 @@ Notes that may save someone time:
 
 - Every start with at most 12 squares that we had looked at by 25 December (19 with 10 squares, 30 with 11, 36 with 12) begins with one of two triples,
   in the order in which the ant reaches them: (2,0) (3,3) (-2,1) or (2,0) (-2,1) (2,-3). The second comes from Peiyuan Cai's start.
-  The starts with 9 squares do not, and neither do four starts with 11 that offroad-ant has published since.
+  The starts with 9 squares do not, and neither do four starts with 11 that offroad-ant has published since, nor the three starts of blueprint202609.
 - These two triples are special. Call a corner regular if the turns that join its two walls also occur in a proved spiral.
   Among the seven-square boards grown from six-square boards with one regular corner, about 1 in 200 to 1 in 500 had two in a row
   with these triples. In a random sample over all triples it was 1 in 3.4 million.
