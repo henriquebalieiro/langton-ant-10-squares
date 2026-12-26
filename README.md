@@ -42,11 +42,28 @@ Some of these pieces do not occur in any of our starts with 10 squares. Each of 
 (at most 2,100 steps between one square and the next, none after step 5,100): 3.0 billion boards. That gave Naskręcki's start back and the two above, and nothing else.
 The other limits are those of [the search for 9](#the-search-for-9) below.
 
-**And with 8 or fewer?** We kept the first four squares of Naskręcki's start and added four others in every way, within the same limits: 4.5 billion boards.
-We also took the first five, six and seven squares of the 136 starts with at most 60 squares that we have, this one included,
-and added three, two and one: 0.3 billion boards. The same beginnings, cut shorter and completed to 7, 6, 5 and 4 squares, make another 1.0 billion.
-The search found no start that avoids the highway. **This is not a proof that there is none.**
+**And with 8 or fewer?** We know 164 starts with at most 60 squares from which the highway never comes, the public ones and ours, and `prove.py` accepts them all.
+They have only thirteen different beginnings of four squares. We added four squares to each of the thirteen in every way, within the same limits: 65.7 billion boards,
+4.5 billion of them with the beginning of Naskręcki's start. We also took the beginnings of five, six and seven squares and added three, two and one: 0.3 billion boards.
+The same beginnings, cut shorter and completed to 7, 6, 5 and 4 squares, make another 1.0 billion. The search found no start that avoids the highway.
+**This is not a proof that there is none.** A start that begins differently, that puts a square in the way of a highway that has already repeated three times,
+or whose spiral sets in more slowly would have been missed. The thirteen beginnings, the count for each and the programs are in [searches](searches/README.md).
 (Corrected on 26 December. We had written that none of these boards avoids the highway. But a board was dropped when no spiral set in, and not followed to the highway.)
+
+## Four black squares: 15.1 billion starts, and all reach the highway
+
+With up to three black squares the ant always reaches the highway, wherever they are ([Qunxing](https://github.com/Mutsu-Saki-841/Langton-Highway), a proof by computer).
+With four, nobody knows. Oliver Boersma has settled [all starts within 10 squares of the ant](https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near),
+a box of 21 × 21, and this is now also proved in Lean. We went further out, but only along the ant's way. We added four squares one at a time, each on a white square at the moment the ant first reads it:
+
+- at most 2,100 steps after the one before, or after the last moment the ant was building a straight wall, whichever is later;
+- at step 9,000 at the latest, and before the ant first leaves the box -64 <= x, y <= 64.
+
+That makes 15,140,616,345 starts. In 14,622,025,414 of them at least one square lies outside Boersma's box. We followed every start until the highway was certain to go on forever.
+**None avoids it.** The slowest, (11,7) (4,18) (43,36) (43,42), is on the highway from step 409,885 on.
+
+This is a search by computer, not a formal proof, and nobody outside has repeated it yet. It says nothing about four squares outside these limits.
+The exact rules, the checks and the programs are in [searches](searches/README.md#2-four-squares-151-billion-starts-and-every-one-reaches-the-highway).
 
 ## Ten black squares
 
@@ -59,6 +76,7 @@ RRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRLRRLRRRRLLLLRLRRRRLRRRRLLLL
 ```
 
 Start 17 does not contain it. Its spiral is of another kind, with two connecting pieces, of 305 and 273 turns, that the first sixteen do not have.
+The three starts with 9 squares, found later, do contain the stretch, also once per double lap.
 
 Neither the stretch nor those two pieces appear in the first 40,000 steps of the 730 starts on the public list, nor of offroad-ant's thirteen new ones
 (compared on 25 December). By their pieces, the seventeen spirals are of five kinds: starts 1, 2 and 10 to 13; starts 3 and 14; starts 4 to 7;
@@ -151,6 +169,9 @@ the 500th double lap predicted and then reached; and its own proof by induction.
 All seventeen passed. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
 On 26 December the two starts with 9 squares passed the same six tests. With them we sent a third board that does reach the highway, without saying so, and it was caught.
 
+**From outside.** [Naskręcki's page](https://nasqret.github.io/langton/) lists our nineteen starts and confirms every one with a program of its own.
+The Lean statements of the starts with 9 squares were read there, but the proofs were not built.
+
 ## How the starts with 10 squares were found
 
 A black square only matters when the ant first steps on it, so a start can be built one square at a time.
@@ -180,7 +201,7 @@ This is what we had tried:
 - The other 526 million were grown one square at a time from the most promising boards, so the choice of boards was ours.
   A few of these may have come up in more than one round.
 
-The limits of the complete part: everything stays in the box -46 <= x, y <= 45; no square is put in the way of a highway that has already repeated three times;
+The limits of the complete part: everything stays in the box -46 <= x, y <= 45 (a square read directly after one on the edge may lie one step outside); no square is put in the way of a highway that has already repeated three times;
 and a board is dropped when, in the first 16,000 steps after its last square, 1,700 steps go by without a piece of straight wall.
 In the starts with 10 to 12 squares that we knew by then, the longest such wait is 1,461 steps. A spiral that needs longer to begin, or of a quite different kind,
 would have been missed. The same limits hold for the two searches that gave starts 16 and 17.
@@ -202,6 +223,7 @@ Notes that may save someone time:
 
 The folding argument is due to Benjamin Gundersen, its form with double laps to offroad-ant. We learned both from Peiyuan Cai's paper.
 Our starts with 9 squares grew out of the one that Bartosz Naskręcki published.
+The search with four squares starts from the results of Qunxing and Oliver Boersma, and Boersma's report gave us nine slow starts to test our program with.
 The list of starts and the history are on [Naskręcki's page](https://nasqret.github.io/langton/).
 
 ## Author and use of AI
@@ -209,7 +231,8 @@ The list of starts and the history are on [Naskręcki's page](https://nasqret.gi
 Author: Henrique Balieiro ("Clark").
 
 The AI Clau (Claude, made by Anthropic) played the main role: it found the starts and wrote the programs, the proofs and this text.
-Henrique Balieiro started and steered the work and asked for the ten checks above.
+The AI Antigravity (made by Google) wrote and ran the search with four squares, and checked the starts on its own.
+Henrique Balieiro started and steered the work and asked, before anything was posted, for ten checks by different methods and at least five more by the second AI.
 The proofs are checked by programs (Python and Lean).
 
 To cite this page:
