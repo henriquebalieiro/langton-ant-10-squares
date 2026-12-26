@@ -1,0 +1,2167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Langton's ant without a highway — Henrique Balieiro</title>
+<meta name="theme-color" content="#0e0d11">
+<style>
+:root{
+  color-scheme:dark;
+  accent-color:#9e3562;
+  --bg:#0e0d11;
+  --bg-elev:#16141a;
+  --bg-soft:#1e1a24;
+  --bg-code:#0b0a0e;
+  --borda:rgba(196,158,196,.15);
+  --borda-forte:rgba(217,137,171,.42);
+  --texto:#f1ebf3;
+  --suave:#b9afbf;
+  --apagado:#968b9e;
+  --roxo-escuro:#4b2378;
+  --roxo:#6e3ea3;
+  --roxo-claro:#b38be0;
+  --vinho-escuro:#5c1937;
+  --vinho:#842851;
+  --rosa:#df91b2;
+  --casa:#eed0df;
+  --formiga:#f4ab5e;
+  --ok:#97d8ab;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,Cambria,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,ui-monospace,monospace;
+  --raio:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  color:var(--texto);
+  font:16px/1.66 var(--sans);
+  background:
+    radial-gradient(900px 460px at 14% 0%,rgba(110,62,163,.16),transparent 62%),
+    radial-gradient(760px 420px at 88% 6%,rgba(132,40,81,.15),transparent 60%),
+    radial-gradient(rgba(238,208,223,.055) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,24px 24px,auto;
+  overflow-wrap:break-word;
+}
+::selection{background:rgba(132,40,81,.55);color:#fff}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px;border-radius:6px}
+a{color:var(--rosa);text-decoration-color:rgba(223,145,178,.48);text-underline-offset:3px}
+a:hover{color:var(--casa);text-decoration-color:var(--casa)}
+
+/* Skip link (teclado) */
+.skip-link{
+  position:absolute;
+  left:-9999px;
+  top:8px;
+  z-index:100;
+  background:var(--vinho);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+  border:1px solid var(--casa);
+}
+.skip-link:focus{left:12px}
+
+/* Faixa privada (remover ao publicar) */
+.aviso{
+  background:linear-gradient(90deg,var(--vinho-escuro),var(--vinho) 50%,var(--vinho-escuro));
+  border-bottom:1px solid rgba(238,208,223,.18);
+  color:#fff;
+  text-align:center;
+  font-size:13.5px;
+  letter-spacing:.2px;
+  padding:8px 14px;
+}
+.aviso strong{
+  display:inline-block;
+  margin-right:6px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(14,13,17,.38);
+  letter-spacing:.9px;
+  font-size:11.5px;
+  vertical-align:1px;
+}
+
+/* Topo */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(14,13,17,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--borda);
+}
+.topo-in{
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+  flex-wrap:wrap;
+}
+.marca{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--texto);
+  text-decoration:none;
+  font:700 17px/1.1 var(--serif);
+  letter-spacing:.2px;
+}
+.marca svg{width:30px;height:30px;flex:0 0 auto;border-radius:7px;box-shadow:0 0 0 1px rgba(238,208,223,.15)}
+nav{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:14px;margin-left:auto}
+nav a{color:var(--suave);text-decoration:none;padding:5px 2px;transition:color .15s}
+nav a:hover{color:var(--rosa)}
+.lang-switch{
+  display:inline-flex;
+  align-items:center;
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  border-radius:999px;
+  padding:2px;
+  gap:2px;
+  flex:0 0 auto;
+}
+.lang-switch button{
+  border:0;
+  background:transparent;
+  color:var(--suave);
+  font:700 12.5px/1 var(--mono);
+  padding:7px 11px;
+  border-radius:999px;
+  cursor:pointer;
+  min-height:32px;
+  transition:background .15s,color .15s;
+}
+.lang-switch button:hover{color:var(--texto)}
+.lang-switch button[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--roxo),var(--vinho));
+  color:#fff;
+}
+
+/* Conteúdo principal */
+main{max-width:1180px;margin:0 auto;padding:0 22px 76px}
+section{scroll-margin-top:80px}
+
+/* Abertura editorial */
+.abertura{padding:24px 0 18px}
+.etiqueta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 13px;
+  border-radius:999px;
+  background:rgba(110,62,163,.16);
+  border:1px solid rgba(179,139,224,.3);
+  color:var(--casa);
+  font-size:13px;
+  letter-spacing:.25px;
+  margin-bottom:10px;
+}
+.etiqueta i{width:7px;height:7px;border-radius:50%;background:var(--formiga);display:inline-block;flex:0 0 auto}
+h1{
+  margin:0 0 14px;
+  font:700 clamp(28px,4.1vw,46px)/1.08 var(--serif);
+  letter-spacing:-.4px;
+}
+h1 em{
+  font-style:italic;
+  color:var(--rosa);
+  font-weight:700;
+}
+.intro-grade{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:18px 28px;
+  align-items:start;
+}
+.lead{
+  margin:0;
+  color:var(--suave);
+  font-size:17px;
+  line-height:1.68;
+  max-width:60ch;
+}
+.notas-abertura{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.fundador{
+  margin:0;
+  padding:13px 16px;
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(110,62,163,.13),rgba(22,20,26,.92));
+  border:1px solid var(--borda);
+  border-left:3px solid var(--roxo-claro);
+  font-size:15px;
+  color:var(--texto);
+}
+.resumo-autoria{
+  margin:0;
+  padding:13px 16px;
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(132,40,81,.13),rgba(22,20,26,.92));
+  border:1px solid var(--borda);
+  border-left:3px solid var(--rosa);
+  font-size:15px;
+  color:var(--suave);
+}
+.resumo-autoria b{color:var(--texto)}
+
+/* Palco interativo (Observatório) */
+.observatorio{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);
+  gap:22px;
+  align-items:start;
+  margin-top:8px;
+}
+.observatorio>*{min-width:0}
+.visor{
+  background:linear-gradient(180deg,var(--bg-elev),#131117);
+  border:1px solid var(--borda);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.visor-topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.visor-titulo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+  font-size:14px;
+  color:var(--suave);
+}
+.pilula-comeco{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:999px;
+  background:rgba(132,40,81,.28);
+  border:1px solid rgba(223,145,178,.38);
+  color:var(--casa);
+  font:700 13px/1.2 var(--mono);
+}
+.pilula-credito{
+  font-size:13px;
+  color:var(--roxo-claro);
+}
+.status{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.status div{
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  border-radius:11px;
+  padding:8px 11px;
+  min-width:0;
+}
+.status b{
+  display:block;
+  font:700 18px/1.2 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:var(--texto);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.status span{
+  display:block;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.55px;
+  color:var(--apagado);
+  margin-top:2px;
+}
+.moldura-tela{
+  position:relative;
+  border-radius:14px;
+  padding:6px;
+  background:#0a090d;
+  border:1px solid rgba(223,145,178,.2);
+}
+.visor canvas{
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1;
+  display:block;
+  border-radius:9px;
+  background:#0f0e11;
+  image-rendering:pixelated;
+}
+.controles{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:12px;
+}
+.controles button,.btn{
+  background:linear-gradient(135deg,var(--roxo),var(--vinho));
+  color:#fff;
+  border:1px solid rgba(238,208,223,.2);
+  border-radius:10px;
+  padding:9px 14px;
+  min-height:40px;
+  font:600 14px/1.2 var(--sans);
+  cursor:pointer;
+  transition:transform .12s,filter .15s,border-color .15s;
+}
+.controles button:hover,.btn:hover{filter:brightness(1.1)}
+.controles button:active,.btn:active{transform:translateY(1px)}
+.controles button.sec,.btn.sec{
+  background:var(--bg-soft);
+  color:var(--texto);
+  border:1px solid var(--borda);
+}
+.controles button.sec:hover,.btn.sec:hover{border-color:var(--borda-forte);background:#26202e}
+.controles button.sec[aria-pressed="true"]{
+  border-color:var(--rosa);
+  background:rgba(132,40,81,.26);
+  color:var(--casa);
+}
+.controle-vel{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+  padding:6px 11px;
+  min-height:40px;
+  border-radius:10px;
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  font-size:13px;
+  color:var(--suave);
+  min-width:0;
+  max-width:100%;
+}
+.controle-vel input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:108px;
+  max-width:100%;
+  height:6px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--roxo-escuro),var(--vinho));
+  accent-color:#df91b2;
+  cursor:pointer;
+}
+.controle-vel input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--casa);
+  border:2px solid var(--vinho);
+  box-shadow:0 0 0 2px rgba(14,13,17,.65);
+}
+.controle-vel input[type=range]::-moz-range-thumb{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--casa);
+  border:2px solid var(--vinho);
+}
+.legenda{
+  margin:10px 2px 0;
+  font-size:13.5px;
+  color:var(--apagado);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  align-items:center;
+}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ponto.casa{background:var(--casa)}
+.ponto.ant{background:var(--formiga);border-radius:50%}
+
+/* Painel lateral da galeria */
+.painel-galeria{
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+  border-radius:20px;
+  padding:16px;
+}
+.painel-galeria-cab{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--borda);
+}
+.painel-galeria-cab h2{
+  margin:0;
+  font:700 18px/1.2 var(--serif);
+  color:var(--texto);
+}
+.painel-galeria-cab span{font-size:13px;color:var(--apagado)}
+.galeria{display:flex;flex-direction:column;gap:11px}
+.galeria .grupo{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.85px;
+  color:var(--rosa);
+  font-weight:700;
+  margin:2px 0 0;
+}
+.grade-nove{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.grade-ref{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+.grade-dez{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+}
+.galeria button{
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  border-radius:12px;
+  padding:8px 5px 7px;
+  min-height:44px;
+  cursor:pointer;
+  color:var(--suave);
+  font:600 12.5px/1.2 var(--mono);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:0;
+  transition:border-color .15s,background .15s,transform .12s,box-shadow .15s;
+}
+.galeria button:hover{
+  border-color:rgba(179,139,224,.5);
+  color:var(--texto);
+  background:#26202f;
+}
+.galeria button svg{width:40px;height:40px;max-width:100%;color:var(--casa)}
+.galeria button.destaque-nove{
+  flex-direction:row;
+  justify-content:flex-start;
+  text-align:left;
+  padding:10px 11px;
+  gap:10px;
+  background:linear-gradient(135deg,rgba(110,62,163,.14),var(--bg-soft));
+}
+.galeria button.destaque-ref{
+  flex-direction:row;
+  justify-content:flex-start;
+  text-align:left;
+  padding:9px 11px;
+  gap:11px;
+  background:linear-gradient(135deg,rgba(75,35,120,.2),rgba(30,26,36,.95));
+  border-style:dashed;
+  border-color:rgba(179,139,224,.35);
+}
+.galeria button.destaque-nove svg,.galeria button.destaque-ref svg{width:44px;height:44px;flex:0 0 auto}
+.galeria button .meta-btn{min-width:0;flex:1}
+.galeria button .meta-btn strong{display:block;font-size:14px;color:var(--texto)}
+.galeria button .meta-btn small{display:block;font:400 12px/1.3 var(--sans);color:var(--suave);margin-top:2px}
+.tag-ref{
+  display:inline-block;
+  font:700 10.5px/1 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--roxo-claro);
+  background:rgba(110,62,163,.22);
+  border:1px solid rgba(179,139,224,.35);
+  border-radius:999px;
+  padding:2px 7px;
+  margin-left:6px;
+  vertical-align:1px;
+}
+.galeria button[aria-pressed="true"]{
+  border-color:var(--rosa);
+  border-style:solid;
+  color:var(--texto);
+  background:linear-gradient(135deg,rgba(132,40,81,.28),rgba(110,62,163,.24));
+  box-shadow:0 0 0 1px rgba(223,145,178,.4);
+}
+
+/* Cabeçalhos de seção */
+.secao{margin-top:64px}
+.secao-cab{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px 24px;
+  flex-wrap:wrap;
+  padding-bottom:12px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--borda);
+}
+h2{
+  margin:0;
+  font:700 clamp(24px,3.2vw,32px)/1.16 var(--serif);
+  color:var(--texto);
+}
+h2 small{
+  display:block;
+  font:400 15px/1.45 var(--sans);
+  color:var(--suave);
+  margin-top:5px;
+}
+h3{font:700 19px/1.3 var(--serif);margin:0 0 8px;color:var(--casa)}
+
+/* Cartões */
+.cartoes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.cartoes-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.cartao{
+  position:relative;
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+  border-radius:var(--raio);
+  padding:20px;
+  min-width:0;
+  overflow:hidden;
+}
+.cartao::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:2px;
+  background:linear-gradient(90deg,var(--roxo),var(--rosa));
+  opacity:.78;
+}
+.cartao.vinho::before{background:linear-gradient(90deg,var(--vinho),var(--rosa))}
+.cartao .num{
+  font:700 30px/1.1 var(--serif);
+  color:var(--rosa);
+  margin-bottom:10px;
+}
+.cartao p{margin:8px 0 0;color:var(--suave);font-size:15.5px}
+.cartao p b,.cartao li b{color:var(--texto)}
+.cartao ul{margin:10px 0 0;padding-left:18px;color:var(--suave);font-size:15px}
+.cartao li{margin-bottom:5px}
+.cartao-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cartao-acoes button,.cartao-acoes a.chip-link{
+  background:var(--bg-soft);
+  color:var(--casa);
+  border:1px solid var(--borda);
+  border-radius:9px;
+  padding:7px 11px;
+  min-height:36px;
+  font:600 13px/1.2 var(--sans);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+}
+.cartao-acoes button:hover,.cartao-acoes a.chip-link:hover{border-color:var(--borda-forte);color:#fff}
+
+.faixa-espiral{
+  margin-top:16px;
+  padding:18px 20px;
+  border-radius:var(--raio);
+  background:linear-gradient(135deg,rgba(132,40,81,.15),rgba(110,62,163,.12) 55%,var(--bg-elev));
+  border:1px solid rgba(223,145,178,.24);
+  display:flex;
+  gap:14px 24px;
+  align-items:baseline;
+  flex-wrap:wrap;
+}
+.faixa-espiral .rotulo{
+  font:700 21px/1.1 var(--serif);
+  color:var(--casa);
+  white-space:nowrap;
+}
+.faixa-espiral p{margin:0;color:var(--suave);flex:1 1 280px;font-size:15.5px}
+
+/* Blocos de código e prova */
+pre,code{font-family:var(--mono)}
+code{
+  background:rgba(110,62,163,.2);
+  color:var(--casa);
+  padding:2px 6px;
+  border-radius:6px;
+  font-size:.9em;
+}
+pre{
+  margin:10px 0;
+  background:var(--bg-code);
+  border:1px solid var(--borda);
+  border-radius:12px;
+  padding:12px 14px;
+  overflow-x:auto;
+  max-width:100%;
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--casa);
+}
+.quadro-lean{
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(179,139,224,.3);
+  background:var(--bg-code);
+  margin:16px 0;
+}
+.quadro-lean-topo{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:9px 14px;
+  background:linear-gradient(90deg,rgba(75,35,120,.4),rgba(92,25,55,.34));
+  border-bottom:1px solid var(--borda);
+  font:600 12.5px/1.2 var(--mono);
+  color:var(--casa);
+}
+.quadro-lean pre{margin:0;border:0;border-radius:0;background:transparent;padding:15px 16px}
+.kw{color:var(--roxo-claro);font-weight:700}
+.id{color:var(--rosa)}
+.op{color:var(--formiga)}
+
+/* Lista de links Lean */
+.lista-lean{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:9px;
+  margin-top:16px;
+}
+.lean-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 13px;
+  min-height:44px;
+  border-radius:11px;
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+  text-decoration:none;
+  color:var(--texto);
+  font:600 13.5px/1.2 var(--mono);
+  min-width:0;
+  transition:border-color .15s,background .15s;
+}
+.lean-link:hover{
+  border-color:var(--borda-forte);
+  background:var(--bg-soft);
+  color:#fff;
+}
+.lean-link span{overflow-wrap:anywhere}
+.lean-link small{
+  font:400 12px/1.1 var(--sans);
+  color:var(--suave);
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.lean-link.destaque{
+  background:linear-gradient(135deg,rgba(132,40,81,.2),var(--bg-elev));
+  border-color:rgba(223,145,178,.32);
+}
+.lean-link.ref{
+  background:linear-gradient(135deg,rgba(110,62,163,.18),var(--bg-elev));
+  border-style:dashed;
+  border-color:rgba(179,139,224,.35);
+}
+.links-extras{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+
+/* Nota metodológica e detalhes */
+.passo-tag{
+  display:inline-block;
+  font:700 12px/1 var(--mono);
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:var(--roxo-claro);
+  margin-bottom:8px;
+}
+.aviso-honesto{
+  margin-top:12px;
+  padding:11px 14px;
+  border-radius:10px;
+  background:rgba(132,40,81,.18);
+  border-left:3px solid var(--rosa);
+  color:var(--texto);
+  font-size:14.8px;
+}
+.detalhes{
+  margin-top:14px;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:var(--bg-code);
+  overflow:hidden;
+}
+.detalhes summary{
+  padding:11px 14px;
+  cursor:pointer;
+  font:600 14.5px/1.3 var(--sans);
+  color:var(--casa);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.detalhes summary::-webkit-details-marker{display:none}
+.detalhes summary::after{content:"+";font:700 18px/1 var(--mono);color:var(--rosa)}
+.detalhes[open] summary::after{content:"−"}
+.detalhes-corpo{padding:0 14px 14px;overflow-x:auto}
+.tabela{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  font-variant-numeric:tabular-nums;
+}
+.tabela th,.tabela td{
+  padding:7px 9px;
+  border-top:1px solid var(--borda);
+  text-align:left;
+}
+.tabela th{color:var(--casa);font-weight:700}
+.tabela td.num-col,.tabela th.num-col{text-align:right;font-family:var(--mono);white-space:nowrap}
+.tabela td.coord-col{font-family:var(--mono);color:var(--casa)}
+.tabela tr.total td{font-weight:700;color:var(--texto);border-top:1px solid var(--borda-forte)}
+.placeholder-num{
+  display:inline-block;
+  padding:1px 6px;
+  border-radius:6px;
+  background:rgba(244,171,94,.16);
+  border:1px solid rgba(244,171,94,.38);
+  color:var(--formiga);
+  font-family:var(--mono);
+  font-weight:700;
+}
+
+/* Bancada de teste ("Teste você" com tabuleiro clicável + teclado) */
+.bancada{
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+  border-radius:20px;
+  padding:20px;
+}
+.bancada-grade{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:22px;
+  align-items:start;
+}
+.bancada-grade>*{min-width:0}
+.editor-topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:9px;
+}
+.coord-cursor{
+  font:600 13px/1.2 var(--mono);
+  color:var(--casa);
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  padding:5px 10px;
+  border-radius:8px;
+}
+.editor-zoom{display:flex;gap:6px;flex-wrap:wrap}
+.editor-zoom button{
+  background:var(--bg-soft);
+  color:var(--suave);
+  border:1px solid var(--borda);
+  border-radius:8px;
+  padding:6px 10px;
+  min-height:36px;
+  font:600 12.5px/1 var(--mono);
+  cursor:pointer;
+}
+.editor-zoom button[aria-pressed="true"]{
+  border-color:var(--rosa);
+  color:var(--casa);
+  background:rgba(132,40,81,.24);
+}
+.moldura-editor{
+  border-radius:14px;
+  padding:6px;
+  background:#0a090d;
+  border:1px solid rgba(223,145,178,.22);
+}
+#editorCanvas{
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1;
+  display:block;
+  border-radius:9px;
+  background:#110f15;
+  cursor:crosshair;
+  touch-action:manipulation;
+}
+#editorCanvas:focus-visible{
+  outline:2px solid var(--rosa);
+  outline-offset:3px;
+}
+.editor-dica{
+  margin:8px 2px 0;
+  font-size:13.5px;
+  color:var(--apagado);
+}
+.atalhos{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+  margin:0 0 12px;
+}
+.atalhos span{font-size:13.5px;color:var(--apagado);margin-right:2px}
+.atalhos button{
+  background:var(--bg-soft);
+  color:var(--suave);
+  border:1px solid var(--borda);
+  border-radius:999px;
+  padding:6px 12px;
+  min-height:36px;
+  font:600 13px/1.2 var(--mono);
+  cursor:pointer;
+}
+.atalhos button:hover{color:var(--casa);border-color:var(--borda-forte)}
+.campo-label{
+  display:block;
+  font-size:14px;
+  color:var(--suave);
+  margin-bottom:6px;
+}
+.teste textarea{
+  width:100%;
+  min-height:84px;
+  resize:vertical;
+  background:var(--bg-code);
+  color:var(--texto);
+  border:1px solid var(--borda);
+  border-radius:12px;
+  padding:12px 14px;
+  font:14.5px/1.5 var(--mono);
+}
+.teste textarea:focus{border-color:var(--rosa);outline:none;box-shadow:0 0 0 2px rgba(223,145,178,.24)}
+.resultado{
+  margin-top:12px;
+  padding:13px 15px;
+  border-radius:12px;
+  background:var(--bg-soft);
+  border:1px solid var(--borda);
+  min-height:52px;
+  font-size:15.5px;
+}
+.ok{color:var(--ok);font-weight:700}
+.nao{color:var(--formiga);font-weight:700}
+
+/* Linha do tempo */
+.linha-tempo{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+}
+.linha-tempo::before{
+  content:"";
+  position:absolute;
+  left:15px;
+  top:14px;
+  bottom:14px;
+  width:2px;
+  background:linear-gradient(180deg,var(--roxo),var(--vinho));
+  opacity:.75;
+}
+.linha-tempo li{
+  position:relative;
+  padding:13px 16px 13px 42px;
+  border-radius:14px;
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+}
+.linha-tempo li::before{
+  content:"";
+  position:absolute;
+  left:10px;
+  top:19px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--roxo-claro);
+}
+.linha-tempo li.nosso{
+  background:linear-gradient(135deg,rgba(132,40,81,.16),rgba(22,20,26,.96));
+  border-color:rgba(223,145,178,.32);
+}
+.linha-tempo li.nosso::before{
+  background:var(--rosa);
+  border-color:var(--casa);
+  box-shadow:0 0 0 4px rgba(223,145,178,.16);
+}
+.linha-tempo time{
+  display:inline-block;
+  font:700 13px/1.2 var(--mono);
+  color:var(--casa);
+  background:rgba(110,62,163,.2);
+  padding:3px 9px;
+  border-radius:6px;
+  margin-bottom:6px;
+}
+.linha-tempo li.nosso time{background:rgba(132,40,81,.36)}
+.linha-tempo .item-texto{display:block;color:var(--suave);font-size:15.5px}
+.linha-tempo li.nosso .item-texto{color:var(--texto)}
+
+/* Créditos e rodapé */
+.creditos-grade{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.creditos-caixa{
+  background:var(--bg-elev);
+  border:1px solid var(--borda);
+  border-radius:var(--raio);
+  padding:20px 22px;
+  color:var(--suave);
+  font-size:15.5px;
+}
+.creditos-caixa p{margin:0 0 10px}
+.creditos-caixa p:last-child{margin-bottom:0}
+.creditos-caixa b{color:var(--texto)}
+.creditos-lista{
+  margin:8px 0 0;
+  padding-left:18px;
+}
+.creditos-lista li{margin-bottom:6px}
+.citacao{
+  margin-top:14px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--bg-code);
+  border:1px solid var(--borda);
+  font-size:14px;
+  color:var(--casa);
+}
+footer{
+  border-top:1px solid var(--borda);
+  color:var(--apagado);
+  font-size:13.5px;
+  padding:22px 16px;
+  text-align:center;
+}
+
+/* Responsivo: tablet (<= 960px) */
+@media(max-width:960px){
+  .intro-grade,.observatorio,.bancada-grade,.creditos-grade{grid-template-columns:1fr}
+  .cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade-dez{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* Responsivo: celular (<= 600px) — letras grandes e toque confortável */
+@media(max-width:600px){
+  body{font-size:16px;line-height:1.65}
+  .topo-in{padding:9px 14px;gap:8px 10px}
+  .marca{order:1;font-size:15.5px}
+  .lang-switch{order:2}
+  nav{order:3;width:100%;margin-left:0;gap:2px 11px;font-size:14px}
+  main{padding:0 14px 56px}
+  .abertura{padding:18px 0 16px}
+  .etiqueta{font-size:12.5px;padding:4px 11px}
+  .lead{font-size:16.5px}
+  .fundador,.resumo-autoria,.cartao p,.faixa-espiral p,.linha-tempo .item-texto,.creditos-caixa{font-size:15.5px}
+  .quadro-lean pre{font-size:12.5px;padding:12px}
+  .visor,.painel-galeria,.bancada,.cartao,.creditos-caixa{padding:15px}
+  .status b{font-size:16px}
+  .status span{font-size:11.5px}
+  .controle-vel{margin-left:0;width:100%;justify-content:space-between}
+  .controle-vel input[type=range]{flex:1;width:auto}
+  .grade-nove{grid-template-columns:1fr}
+  .grade-dez{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .galeria button{padding:7px 4px;font-size:12.5px}
+  .galeria button svg{width:36px;height:36px}
+  .cartoes,.cartoes-2{grid-template-columns:1fr}
+  .cartao .num{font-size:27px}
+  .lista-lean{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lean-link{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:9px 11px;font-size:13px}
+  .secao{margin-top:48px}
+  .linha-tempo::before{left:12px}
+  .linha-tempo li{padding:12px 13px 12px 34px}
+  .linha-tempo li::before{left:7px}
+}
+
+/* Respeita preferência de menos movimento */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+/* No celular o menu quebra em duas linhas: solta o cabecalho para sobrar tela. */
+@media (max-width:640px){header{position:static}}
+</style>
+</head>
+<body id="topo">
+<a class="skip-link" href="#conteudo" data-t="skip">Skip to content</a>
+<div class="aviso" data-private-banner><strong data-t="bannerBadge">PRIVATE PREVIEW</strong><span data-t="bannerText">for Clark's approval — not published yet</span></div>
+
+<header>
+  <div class="topo-in">
+    <a class="marca" href="#topo">
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <rect width="12" height="12" rx="2.5" fill="#4b2378"/>
+        <path fill="#eed0df" d="M2 2h2v2H2zM8 2h2v2H8zM5 5h2v2H5zM2 8h2v2H2zM8 8h2v2H8z"/>
+        <circle cx="6" cy="6" r="1.15" fill="#f4ab5e"/>
+      </svg>
+      <span data-t="brand">The ant without a highway</span>
+    </a>
+    <nav id="navMain" aria-label="Sections">
+      <a href="#nove" data-t="navNine">9 squares</a>
+      <a href="#dez" data-t="navTen">10 squares</a>
+      <a href="#teste" data-t="navTry">Try it</a>
+      <a href="#prova" data-t="navProofs">Proofs</a>
+      <a href="#buscas" data-t="navSearches">Searches</a>
+      <a href="#tempo" data-t="navTimeline">Timeline</a>
+      <a href="#creditos" data-t="navCredits">Credits</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="btnEn" aria-pressed="true" lang="en">EN</button>
+      <button type="button" id="btnPt" aria-pressed="false" lang="pt-BR">PT</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="abertura">
+  <span class="etiqueta"><i></i><span data-t="badge">19 starts proved in Lean 4 (+ Naskręcki's 9-square start)</span></span>
+  <h1 data-h="heroTitle">Langton's ant <em>without a highway</em></h1>
+  <div class="intro-grade">
+    <p class="lead" data-t="heroLead"></p>
+    <div class="notas-abertura">
+      <p class="fundador" data-h="heroFounder"></p>
+      <p class="resumo-autoria" data-h="heroAuthor"></p>
+    </div>
+  </div>
+</section>
+
+<section class="observatorio" id="observatorio" aria-label="Live board and gallery">
+  <div class="visor" id="visor">
+    <div class="visor-topo">
+      <div class="visor-titulo">
+        <span data-t="liveBoard">Live board</span>
+        <span class="pilula-comeco" id="pilula">9·1</span>
+        <span class="pilula-credito" id="creditoAtual">Henrique Balieiro</span>
+      </div>
+    </div>
+    <div class="status">
+      <div><b id="passos">0</b><span data-t="statSteps">steps</span></div>
+      <div><b id="pretas">0</b><span data-t="statBlack">black squares</span></div>
+      <div><b id="nome">—</b><span data-t="statStart">start</span></div>
+    </div>
+    <div class="moldura-tela">
+      <canvas id="tela" width="720" height="720" role="img" aria-label="Langton's ant board"></canvas>
+    </div>
+    <div class="controles">
+      <button type="button" id="play" data-t="btnPlay">▶ Walk</button>
+      <button type="button" class="sec" id="passo1" data-t="btnStep1">+1 step</button>
+      <button type="button" class="sec" id="reinicia" data-t="btnRestart">↺ Restart</button>
+      <button type="button" class="sec" id="salta300" data-t="btnJump300">» 300k</button>
+      <label class="controle-vel"><span data-t="lblSpeed">speed</span><input type="range" id="vel" min="0" max="6" value="3" aria-label="Speed"></label>
+    </div>
+    <p class="legenda">
+      <span><i class="ponto casa"></i><span data-t="legendBlack">black squares in pale rose</span></span>
+      <span><i class="ponto ant"></i><span data-t="legendAnt">ant in amber</span></span>
+      <span id="legendaNota" data-t="legendNote"></span>
+    </p>
+  </div>
+
+  <aside class="painel-galeria" id="painelGaleria" aria-label="Choose a start">
+    <div class="painel-galeria-cab">
+      <h2 data-t="galleryTitle">Start gallery</h2>
+      <span data-t="galleryCount">20 boards</span>
+    </div>
+    <div class="galeria" id="galeria"></div>
+  </aside>
+</section>
+
+<section id="nove" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="nineTitle">Nine black squares</span><small data-t="nineSub"></small></h2>
+  </div>
+  <div class="cartoes">
+    <article class="cartao">
+      <div class="num">9 · #1</div>
+      <pre>(-2,1) (3,4) (4,4) (5,5) (4,7)
+(7,11) (6,11) (5,8) (2,7)</pre>
+      <p data-h="nine1Desc"></p>
+      <div class="cartao-acoes">
+        <button type="button" data-abrir="9·1" data-t="actWatch">Watch live</button>
+        <button type="button" data-carregar="9·1" data-t="actLoadTry">Open in Try it</button>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/lean/Nine.lean" target="_blank" rel="noopener">Nine.lean</a>
+      </div>
+    </article>
+    <article class="cartao vinho">
+      <div class="num">9 · #2</div>
+      <pre>(-2,1) (3,4) (4,4) (5,5) (4,7)
+(5,10) (5,8) (2,7) (5,14)</pre>
+      <p data-h="nine2Desc"></p>
+      <div class="cartao-acoes">
+        <button type="button" data-abrir="9·2" data-t="actWatch">Watch live</button>
+        <button type="button" data-carregar="9·2" data-t="actLoadTry">Open in Try it</button>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/lean/Nine2.lean" target="_blank" rel="noopener">Nine2.lean</a>
+      </div>
+    </article>
+    <article class="cartao">
+      <div class="num" data-t="naskCardTitle">9 · Naskręcki</div>
+      <pre>(-2,1) (3,4) (4,4) (5,5) (4,7)
+(5,8) (2,7) (4,11) (3,14)</pre>
+      <p data-h="naskDesc"></p>
+      <div class="cartao-acoes">
+        <button type="button" data-abrir="Naskręcki" data-t="actWatch">Watch live</button>
+        <button type="button" data-carregar="Naskręcki" data-t="actLoadTry">Open in Try it</button>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/lean/Naskrecki9.lean" target="_blank" rel="noopener">Naskrecki9.lean</a>
+      </div>
+    </article>
+  </div>
+  <div class="faixa-espiral">
+    <div class="rotulo" data-t="sameSpiralTitle">Same spiral</div>
+    <p data-h="sameSpiralText"></p>
+  </div>
+</section>
+
+<section id="dez" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="tenTitle">Ten black squares</span><small data-t="tenSub"></small></h2>
+  </div>
+  <div class="cartoes">
+    <article class="cartao">
+      <div class="num">17</div>
+      <p data-h="tenCard1"></p>
+    </article>
+    <article class="cartao vinho">
+      <div class="num">119</div>
+      <p data-h="tenCard2"></p>
+    </article>
+    <article class="cartao">
+      <div class="num" data-t="tenCard3Num">5 kinds</div>
+      <p data-h="tenCard3"></p>
+    </article>
+  </div>
+</section>
+
+<section id="teste" class="secao teste">
+  <div class="secao-cab">
+    <h2><span data-t="tryTitle">Try it yourself</span><small data-t="trySub"></small></h2>
+  </div>
+  <div class="bancada">
+    <div class="bancada-grade">
+      <div>
+        <div class="editor-topo">
+          <span class="coord-cursor" id="cursorInfo" aria-live="polite">(0, 0)</span>
+          <div class="editor-zoom" role="group" aria-label="Grid size">
+            <button type="button" id="zoom17" aria-pressed="false">17×17</button>
+            <button type="button" id="zoom33" aria-pressed="true">33×33</button>
+            <button type="button" id="limparGrade" data-t="btnClear">Clear</button>
+          </div>
+        </div>
+        <div class="moldura-editor">
+          <canvas id="editorCanvas" width="462" height="462" tabindex="0" role="application" aria-label="Interactive grid to toggle black squares"></canvas>
+        </div>
+        <p class="editor-dica" data-t="editorHint"></p>
+      </div>
+      <div>
+        <p style="margin-top:0;color:var(--suave)" data-t="tryIntro"></p>
+        <div class="atalhos" id="atalhosGrupo" aria-label="Quick presets">
+          <span data-t="presetsLabel">Presets:</span>
+          <button type="button" data-exemplo="9·1">9·1</button>
+          <button type="button" data-exemplo="9·2">9·2</button>
+          <button type="button" data-exemplo="Naskręcki">Naskręcki</button>
+          <button type="button" data-exemplo="10·1">10·1</button>
+          <button type="button" data-exemplo="10·17">10·17</button>
+          <button type="button" data-exemplo="vazio" data-t="presetEmpty">Empty</button>
+        </div>
+        <label class="campo-label" for="entrada" data-t="coordsLabel">Black squares (x,y)</label>
+        <textarea id="entrada">(-2,1) (3,4) (4,4) (5,5) (4,7) (7,11) (6,11) (5,8) (2,7)</textarea>
+        <div class="controles">
+          <button type="button" id="testar" data-t="btnRun2M">Run 2M steps</button>
+          <button type="button" class="sec" id="tirar" data-t="btnDropLast">Remove last square &amp; run</button>
+          <button type="button" class="sec" id="ver" data-t="btnWatchCustom">Watch on live board</button>
+        </div>
+        <div class="resultado" id="resultado" role="status" aria-live="polite">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prova" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="proofsTitle">Proofs</span><small data-t="proofsSub"></small></h2>
+  </div>
+  <p data-h="proofsIntro"></p>
+  <div class="quadro-lean">
+    <div class="quadro-lean-topo">
+      <span data-t="leanTopLeft">Lean 4.20.0 · standalone core-library proof</span>
+      <span data-t="leanTopRight">no sorry · no native_decide</span>
+    </div>
+<pre><span class="kw">theorem</span> <span class="id">never_periodic_turns</span> (Q : Nat) (hQ : 0 &lt; Q) :
+    <span class="op">¬ ∃</span> T, <span class="op">∀</span> t, T ≤ t → turn (start [...]) (t + Q) = turn (start [...]) t
+<span class="kw">theorem</span> <span class="id">no_highway</span> :
+    <span class="op">¬ ∃</span> T, <span class="op">∀</span> t, T ≤ t → turn (start [...]) (t + 104) = turn (start [...]) t</pre>
+  </div>
+  <p data-h="proofsIdea"></p>
+  <p data-h="proofsChecks"></p>
+  <h3 style="margin-top:22px" data-t="leanFilesHeading">Lean 4 files (each opens on GitHub)</h3>
+  <div class="lista-lean" id="listaLean"></div>
+  <div class="links-extras">
+    <a class="btn sec" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/prove.py" target="_blank" rel="noopener" data-t="linkProvePy">prove.py (Python checker)</a>
+    <a class="btn sec" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/nine.txt" target="_blank" rel="noopener">nine.txt</a>
+    <a class="btn sec" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/starts.txt" target="_blank" rel="noopener">starts.txt</a>
+  </div>
+</section>
+
+<section id="buscas" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="searchesTitle">What we searched</span><small data-t="searchesSub"></small></h2>
+  </div>
+  <div class="cartoes-2">
+    <article class="cartao">
+      <span class="passo-tag" data-t="s8Tag">Search 01 · Eight squares</span>
+      <h3 data-t="s8Title">65.7 billion boards from 13 known beginnings</h3>
+      <p data-h="s8Body1"></p>
+      <p data-h="s8Body2"></p>
+      <div class="aviso-honesto" data-h="s8Caveat"></div>
+      <details class="detalhes">
+        <summary data-t="s8DetailsSummary">See all 13 four-square beginnings &amp; shorter lists</summary>
+        <div class="detalhes-corpo">
+          <table class="tabela" id="tabOito">
+            <thead>
+              <tr>
+                <th data-t="thFourSq">First four squares</th>
+                <th class="num-col" data-t="thBoards">Boards (8 sq)</th>
+                <th data-t="thNoHwy">No highway</th>
+              </tr>
+            </thead>
+            <tbody id="tabOitoBody"></tbody>
+          </table>
+          <p style="margin:12px 0 4px;font-size:13.5px;color:var(--suave)" data-h="s8Shorter"></p>
+        </div>
+      </details>
+      <div class="cartao-acoes">
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md" target="_blank" rel="noopener" data-t="linkSearchDocs">searches/README.md</a>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/tree/main/searches/eight" target="_blank" rel="noopener">searches/eight/</a>
+      </div>
+    </article>
+
+    <article class="cartao vinho">
+      <span class="passo-tag" data-t="s4Tag">Search 02 · Four squares</span>
+      <h3 data-t="s4Title">15.1 billion starts — all reach the highway</h3>
+      <p data-h="s4Body1"></p>
+      <ul id="s4Rules"></ul>
+      <p data-h="s4Body2"></p>
+      <div class="aviso-honesto" data-h="s4Caveat"></div>
+      <div class="cartao-acoes">
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md#2-four-squares-151-billion-starts-and-every-one-reaches-the-highway" target="_blank" rel="noopener" data-t="linkSearch4Docs">Exact rules &amp; checks</a>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/tree/main/searches/four" target="_blank" rel="noopener">searches/four/</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="faixa-espiral" style="margin-top:16px">
+    <div class="rotulo" data-t="s910Label">9 &amp; 10 squares</div>
+    <p data-h="s910Text"></p>
+  </div>
+</section>
+
+<section id="tempo" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="timelineTitle">Timeline</span><small data-t="timelineSub">All times in UTC</small></h2>
+  </div>
+  <ol class="linha-tempo" id="timelineList"></ol>
+</section>
+
+<section id="creditos" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="creditsTitle">Credits</span><small data-t="creditsSub"></small></h2>
+  </div>
+  <div class="creditos-grade">
+    <div class="creditos-caixa">
+      <h3 data-t="creditsPriorTitle">Researchers &amp; prior work</h3>
+      <ul class="creditos-lista" id="creditsPeople"></ul>
+    </div>
+    <div class="creditos-caixa">
+      <h3 data-t="creditsTeamTitle">Author, AI tools &amp; licence</h3>
+      <p data-h="creditsAuthor"></p>
+      <p data-h="creditsAI"></p>
+      <p data-h="creditsRepo"></p>
+      <div class="citacao" data-h="creditsCite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="rodape" data-t="footer"></footer>
+
+<script>
+"use strict";
+const NOVE=[
+ ["9·1","-2,1 3,4 4,4 5,5 4,7 7,11 6,11 5,8 2,7"],
+ ["9·2","-2,1 3,4 4,4 5,5 4,7 5,10 5,8 2,7 5,14"]];
+const NASKRECKI=["Naskręcki","-2,1 3,4 4,4 5,5 4,7 5,8 2,7 4,11 3,14"];
+const DEZ=[
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 12,-1 12,0","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 12,0 11,1",
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-1 9,1 9,5","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 9,1 12,-2 13,1",
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 9,1 12,0 12,1","2,0 3,3 -2,1 7,-1 4,7 1,9 9,-4 9,1 12,-2 13,1",
+"2,0 3,3 -2,1 7,-1 4,7 1,9 9,-4 9,1 12,0 12,1","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 12,4 12,5",
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 12,2 12,5","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 9,1 13,0 15,1",
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 9,1 12,-2 15,1","2,0 3,3 -2,1 7,-1 4,7 1,9 9,-4 9,1 13,0 15,1",
+"2,0 3,3 -2,1 7,-1 4,7 1,9 9,-4 9,1 12,-2 15,1","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 13,4 15,5",
+"2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 10,-2 9,5 10,3","2,0 3,3 -2,1 7,-2 7,-1 4,7 1,9 9,3 10,3 10,-2",
+"2,0 3,3 -2,1 7,-1 4,7 1,9 8,4 7,5 9,-4 9,0"].map((s,i)=>["10·"+(i+1),s]);
+
+function lerCasas(txt){
+  const m=[...txt.matchAll(/(-?\d+)\s*,\s*(-?\d+)/g)].map(a=>[+a[1],+a[2]]);
+  return m;
+}
+/* Formiga: grade fixa 4096x4096 (16 MB). Direções: 0=N,1=L,2=S,3=O. */
+const N=4096,C=N>>1;
+const DX=[0,1,0,-1],DY=[1,0,-1,0];
+function nova(casas){
+  const g=new Uint8Array(N*N);let pretas=0,minx=-2,maxx=2,miny=-2,maxy=2;
+  for(const [x,y] of casas){
+    if(x<-C+1||x>=C-1||y<-C+1||y>=C-1)continue;
+    const k=(y+C)*N+(x+C);if(!g[k]){g[k]=1;pretas++;}
+    minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);
+  }
+  return {g,x:0,y:0,d:0,t:0,pretas,minx,maxx,miny,maxy,fora:false,
+          casas:casas.map(c=>c.slice()),hist:new Uint8Array(1<<16)};
+}
+function passo(f,n){
+  let {g,x,y,d,t,pretas}=f;const h=f.hist;
+  for(let i=0;i<n;i++){
+    const k=(y+C)*N+(x+C);
+    if(g[k]){d=(d+3)&3;g[k]=0;pretas--;h[t&65535]=0;}else{d=(d+1)&3;g[k]=1;pretas++;h[t&65535]=1;}
+    x+=DX[d];y+=DY[d];t++;
+    if(x<-C+1||x>=C-1||y<-C+1||y>=C-1){f.fora=true;break;}
+    if(x<f.minx)f.minx=x;if(x>f.maxx)f.maxx=x;if(y<f.miny)f.miny=y;if(y>f.maxy)f.maxy=y;
+  }
+  Object.assign(f,{x,y,d,t,pretas});
+}
+/* Procura a estrada: devolve o primeiro passo dela, ou -1.
+   Só aceita quando tudo desde a parada anterior (4.096 passos) repete a cada 104 passos e o último período
+   já passou de tudo o que havia no tabuleiro antes disso: casas visitadas e casas do começo. */
+function achaEstrada(f,LIM){
+  const h=f.hist;let ini=0;
+  while(f.t<LIM&&!f.fora){
+    const t0=f.t,x0=f.minx,x1=f.maxx,y0=f.miny,y1=f.maxy;
+    passo(f,4096);
+    if(f.fora)break;
+    for(let j=f.t-105;j>=Math.max(0,t0-104);j--)if(h[j&65535]!==h[(j+104)&65535]){ini=j+1;break;}
+    if(ini>t0)continue;
+    let x=f.x,y=f.y,d=f.d;const v=[];
+    for(let i=1;i<=104;i++){x-=DX[d];y-=DY[d];d=h[(f.t-i)&65535]?(d+3)&3:(d+1)&3;v.push([x,y]);}
+    const sx=(f.x-x)/2,sy=(f.y-y)/2;
+    if(d!==f.d||Math.abs(sx)!==1||Math.abs(sy)!==1)continue;
+    const canto=(sx>0?x1:-x0)+(sy>0?y1:-y0);
+    if(Math.min(...v.map(([a,b])=>sx*a+sy*b))>canto)return ini;
+  }
+  return -1;
+}
+
+/* Ícones da galeria */
+
+/* =========================================================================
+   TEXTOS EN / PT — BLOCO ÚNICO PARA REVISÃO (Clau & Ant)
+   Números das 4 casas preenchidos por preenche.py.
+   ========================================================================= */
+const REPO="https://github.com/henriquebalieiro/langton-ant-10-squares";
+const OITO_PORTAS=[
+  ["(-2,1) (3,4) (4,4) (5,5)", 4530195571, "nask"],
+  ["(1,-2) (1,1) (1,2) (1,7)", 2796322300, ""],
+  ["(-3,-2) (-4,-2) (-5,-1) (-3,1)", 2836857368, ""],
+  ["(2,0) (3,3) (-2,1) (7,-2)", 3009933981, ""],
+  ["(2,0) (3,3) (-2,1) (7,1)", 3477620675, ""],
+  ["(2,0) (-2,1) (2,-3) (1,9)", 3719834703, ""],
+  ["(0,-3) (0,-8) (1,-8) (5,-8)", 3820109928, ""],
+  ["(-1,-3) (-1,-4) (0,-6) (2,-5)", 3853723086, ""],
+  ["(2,0) (3,3) (-2,1) (7,-1)", 4713195992, ""],
+  ["(-1,-3) (1,1) (2,-3) (2,-2)", 7613721111, ""],
+  ["(-1,1) (-2,1) (2,0) (3,1)", 8007577194, ""],
+  ["(-2,-3) (0,-6) (1,-6) (2,-5)", 8084796786, ""],
+  ["(-2,-3) (0,-6) (2,-5) (3,-4)", 9205970150, ""]
+];
+const OITO_TOTAL=65669858845;
+
+const TEXTS={
+  en:{
+    langAttr:"en",
+    locale:"en-US",
+    pageTitle:"Langton's ant without a highway — Henrique Balieiro",
+    skip:"Skip to content",
+    bannerBadge:"PRIVATE PREVIEW",
+    bannerText:"for Clark's approval — not published yet",
+    brand:"The ant without a highway",
+    navLabel:"Sections",
+    navNine:"9 squares",
+    navTen:"10 squares",
+    navTry:"Try it",
+    navProofs:"Proofs",
+    navSearches:"Searches",
+    navTimeline:"Timeline",
+    navCredits:"Credits",
+    badge:"19 starts proved in Lean 4 (+ Naskręcki's 9-square start)",
+    heroTitle:"Langton's ant <em>without a highway</em>",
+    heroLead:"On a white square the ant turns right; on a black one, left. It flips the square and moves one step. From an empty board it builds the “highway” after about 10,000 steps: the same 104 turns repeated forever along a diagonal.",
+    heroFounder:"On 16 December 2026, <b>Benjamin Gundersen</b> published the first finite start from which it <b>never</b> builds the highway (741 black squares), with a proof in Lean. Since then the race has been to find the smallest.",
+    heroAuthor:"Here are the starts by <b>Henrique Balieiro</b>: <b>2 with 9 squares</b> and <b>17 with 10</b> — both ties, not records — each with a proof checked by Lean 4, alongside <b>Bartosz Naskręcki</b>'s 9-square start for comparison.",
+    liveBoard:"Live board",
+    statSteps:"steps",
+    statBlack:"black squares",
+    statStart:"start",
+    btnPlay:"▶ Walk",
+    btnPause:"❚❚ Pause",
+    btnStep1:"+1 step",
+    btnRestart:"↺ Restart",
+    btnJump300:"» 300k",
+    lblSpeed:"speed",
+    legendBlack:"black squares in pale rose",
+    legendAnt:"ant in amber",
+    legendNote:"Opens at step 300,000 with the spiral formed; “Restart” returns to step 0.",
+    legendReduced:"Reduced motion is on: use “+1 step”, “» 300k”, or “Walk” at a calmer pace.",
+    galleryTitle:"Start gallery",
+    galleryCount:"20 boards",
+    groupNine:"9 squares · Henrique Balieiro",
+    groupRef:"9 squares · for comparison",
+    groupTen:"10 squares · 17 starts",
+    subNine:["Nine.lean · 03:22 UTC","Nine2.lean · 03:38 UTC"],
+    subNask:"Bartosz Naskręcki · 02:27 UTC · Naskrecki9.lean",
+    tagCompare:"compare",
+    creditOurs:"Henrique Balieiro",
+    creditNask:"Bartosz Naskręcki (comparison)",
+    creditCustom:"Your board",
+    nineTitle:"Nine black squares",
+    nineSub:"tie with Bartosz Naskręcki's start, published on 26 December 2026 at 02:27 UTC",
+    nine1Desc:"Found at 03:12 UTC, posted at 03:22 UTC on 26 December 2026. Proof: <code>lean/Nine.lean</code>.",
+    nine2Desc:"Found at 03:17 UTC, posted at 03:38 UTC on 26 December 2026. Proof: <code>lean/Nine2.lean</code>.",
+    naskCardTitle:"9 · Naskręcki",
+    naskDesc:"First start with 9 squares, by <b>Bartosz Naskręcki</b> (26 Dec, 02:27 UTC). Checked here with the same Lean proof: <code>lean/Naskrecki9.lean</code>.",
+    actWatch:"Watch live",
+    actLoadTry:"Open in Try it",
+    sameSpiralTitle:"Same spiral",
+    sameSpiralText:"Our two starts grew out of Bartosz Naskręcki's: we kept its first five squares in reading order and searched for four more. All three build the same spiral — <b>3,504 + 512·m</b> steps in double lap <i>m</i>, gaining <b>232</b> black squares per lap. Each of ours keeps 7 of its squares and replaces <code>(4,11)</code> and <code>(3,14)</code>.",
+    tenTitle:"Ten black squares",
+    tenSub:"17 starts, tie with offroad-ant's two starts (25 December 2026, 10:31 UTC)",
+    tenCard1:"starts different from offroad-ant's two. All nineteen begin with the same three squares in reading order: <code>(2,0)</code> <code>(3,3)</code> <code>(-2,1)</code>.",
+    tenCard2:"turns in a connecting stretch that comes once per double lap in starts 1–16 and in the three 9-square starts, and in none of the 730 starts that were on the public list (first 40,000 steps of each).",
+    tenCard3Num:"5 kinds",
+    tenCard3:"of spiral by connecting pieces: 1, 2 &amp; 10–13 · 3 &amp; 14 · 4–7 · 8, 9, 15 &amp; 16 · and 17 (with distinct pieces of 305 and 273 turns).",
+    tryTitle:"Try it yourself",
+    trySub:"mark black squares on the board and see whether the ant builds the highway (in-browser check, not a formal proof)",
+    btnClear:"Clear",
+    editorHint:"Click or tap squares to toggle black/white. With keyboard: Tab to the grid, move with Arrow keys, toggle with Space or Enter. Ant starts at (0,0) facing north.",
+    tryIntro:"Toggle squares on the grid or paste (x,y) coordinates below. x grows east, y grows north; the ant starts at (0,0) facing north on a white square.",
+    presetsLabel:"Presets:",
+    presetEmpty:"Empty",
+    coordsLabel:"Black squares (x,y) — synced with the grid",
+    btnRun2M:"Run 2M steps",
+    btnDropLast:"Remove last square & run",
+    btnWatchCustom:"Watch on live board",
+    running:"running…",
+    resHighway:(est,n)=>`<span class="nao">Highway</span> from step ${est} on (${n} ${n===1?"square":"squares"}).`,
+    resOut:(t)=>`Left the 4096×4096 test area at step ${t}.`,
+    resFar:"This test only takes squares up to 2,000 away from the start in each direction.",
+    resNoHwy:(n,b)=>`<span class="ok">No highway in 2,000,000 steps</span> (${n} ${n===1?"square":"squares"}, ${b} black squares at the end). That is not a proof: “forever” takes one like ours in Lean.`,
+    resDropPrefix:"Without the last square: ",
+    resEmptyDrop:"No squares left to remove.",
+    cursorState:(x,y,on,cnt)=>`(${x}, ${y}) · ${on?"black":"white"} · ${cnt} marked`,
+    proofsTitle:"Proofs",
+    proofsSub:"standalone formal verification in Lean 4",
+    proofsIntro:"Every start has a standalone Lean 4 file (core library only, no <code>sorry</code>, no <code>native_decide</code>; axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). To trust a proof you only need to read the rule at the top and two theorems at the bottom:",
+    leanTopLeft:"Lean 4.20.0 · standalone core-library proof",
+    leanTopRight:"no sorry · no native_decide",
+    proofsIdea:"<b>Why it is forever:</b> from step 14,329 at the latest, the walk splits into double laps building straight walls joined by fixed connecting pieces (each lap starts 4 squares further out). Folding the outer board 4 squares inwards matches every visited square in lap <i>m+1</i> onto lap <i>m</i>, so the turns never become periodic.",
+    proofsChecks:"<b>Other checks:</b> the 19 starts also passed other tests, among them 5 billion steps with nothing but the rule, the same walk in nine programming languages, 1 billion steps undone back to the exact start, any one square removed (188 boards, and the highway comes back in every one) and 10 trillion steps with a faster simulator. A second AI checked all 19 with programs of its own, and <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">Naskręcki's page</a> confirms each one with its own checker. Only the proofs say anything about “forever”.",
+    leanFilesHeading:"Lean 4 files (20 standalone proofs on GitHub)",
+    linkProvePy:"prove.py (Python checker)",
+    leanOur9:"our 9-sq",
+    leanRef9:"Naskręcki",
+    leanOur10:"10-sq",
+    searchesTitle:"What we searched",
+    searchesSub:"two large computer searches, with exact limits (neither is a formal proof)",
+    s8Tag:"Search 01 · Eight squares (and fewer)",
+    s8Title:"65.7 billion boards from 13 known beginnings",
+    s8Body1:"The 164 known highway-free starts up to 60 squares (public and ours, all accepted by <code>prove.py</code>) share only <b>13 beginnings of four squares</b>. Adding four squares in every way within fixed limits (≤ 2,100 steps apart, latest step 5,100, box <code>-46 ≤ x, y ≤ 45</code>, no square in the way of a highway that has already repeated three times) gave <b>65,669,858,845</b> boards (4.5 billion from Naskręcki's beginning). The shorter lists, from 8 down to 4 squares, add <b>1.3 billion</b> more.",
+    s8Body2:"<b>No highway-free start was found.</b> A second program, written separately, counted the boards again for all thirteen beginnings. A third one, written only from the rules, did it for three of them. The numbers are the same.",
+    s8Caveat:"<b>Not a proof that none exists.</b> Boards dropped when no spiral set in were not followed to the highway; starts with another beginning, blocking an already-running highway, leaving the box, or forming a slower spiral would have been missed.",
+    s8DetailsSummary:"See all 13 four-square beginnings (65,669,858,845 boards) & shorter lists",
+    thFourSq:"First four squares",
+    thBoards:"Boards (8 sq)",
+    thNoHwy:"Found",
+    tdNone:"none",
+    tdAll13:"All thirteen",
+    tdNaskNote:" (Naskręcki)",
+    s8Shorter:"Shorter lists (1–3 added squares): <b>334,363,233</b> (8 sq) · <b>294,020,141</b> (7 sq) · <b>272,148,389</b> (6 sq) · <b>242,529,510</b> (5 sq) · <b>174,900,369</b> (4 sq). Nothing was found there either.",
+    linkSearchDocs:"searches/README.md",
+    s4Tag:"Search 02 · Four squares",
+    s4Title:"15.1 billion starts — all reach the highway",
+    s4Body1:"With up to 3 black squares the ant always reaches the highway (<b>Qunxing</b>). With 4 squares, <b>Oliver Boersma</b> settled all starts in the 21 × 21 box (now also in Lean). We searched further out along the ant's path — adding four squares one at a time, each on a square the ant is reading for the first time, with:",
+    s4Rules:[
+      "step number at most <b>9,000</b>;",
+      "the ant inside <code>-64 ≤ x, y ≤ 64</code>;",
+      "at most <b>2,100</b> steps since the previous square, or since the ant was last building a straight wall, whichever is later."
+    ],
+    s4Body2:"That yields <b>15,140,616,345</b> starts (<b>14,622,025,414</b> with at least one square outside Boersma's 21 × 21 box). Every single start was followed until the highway was guaranteed forever: <b>none avoids it</b>. The slowest, <code>(11,7) (4,18) (43,36) (43,42)</code>, enters the highway from step <b>409,885</b> on.",
+    s4Caveat:"<b>Computer search, not a formal proof.</b> It says nothing about four-square starts outside these limits, and nobody outside has repeated the run yet.",
+    linkSearch4Docs:"Exact rules & checks",
+    s910Label:"9 & 10 squares",
+    s910Text:"<b>9 squares:</b> we kept the first 5 squares of Naskręcki's start and added 4 more within the same limits: <b>3.0 billion</b> boards. They gave that start, our two and nothing else. On 25 December, more than 6 billion boards from older beginnings had given none. <b>10 squares:</b> for starts 1–15 we kept the walks that looked like a spiral for longest and tried every next square. Starts 16 and 17 came from completing known beginnings in every way, within fixed limits: <b>437 million</b> boards gave start 16 and <b>10.2 billion</b> gave start 17. Another <b>15.3 billion</b> gave nothing new.",
+    timelineTitle:"Timeline",
+    timelineSub:"All times in UTC",
+    timeline:[
+      {t:"16 Dec 2026", ours:false, txt:"Benjamin Gundersen publishes the first finite highway-free start (741 black squares), proved in Lean with the board-folding argument."},
+      {t:"24 Dec 2026", ours:false, txt:"Peiyuan Cai publishes the first 12-square start and a paper presenting folding and double laps."},
+      {t:"25 Dec 2026 · 07:41–07:58 UTC", ours:true, txt:"Our starts 1–14 with 10 squares emerge from search (followed by #15 at 13:01, #16 at 17:36, and #17 around 18:57 UTC)."},
+      {t:"25 Dec 2026 · 10:31 UTC", ours:false, txt:"offroad-ant publishes the first two starts with 10 black squares."},
+      {t:"25 Dec 2026 · 18:44 UTC", ours:true, txt:"We post starts 1–16 with 10 squares (and #17 at 22:16 UTC), all distinct from offroad-ant's and proved in Lean 4."},
+      {t:"26 Dec 2026 · 02:27 UTC", ours:false, txt:"Bartosz Naskręcki publishes the first start with 9 black squares."},
+      {t:"26 Dec 2026 · 03:12 & 03:17 UTC", ours:true, txt:"Our two 9-square starts emerge from the 3.0-billion search; posted at 03:22 and 03:38 UTC with standalone Lean 4 proofs (plus Naskrecki9.lean)."},
+      {t:"26 Dec 2026 · 03:43 UTC", ours:false, txt:"Bartosz Naskręcki's page lists the 18 starts we had sent by then, each confirmed with its own checker. The last one joins them at 03:56 UTC."},
+      {t:"26 Dec 2026 · 12:32 UTC", ours:false, txt:"Bartosz Naskręcki's page adds our search for 8 squares to its open question about the smallest start."},
+      {t:"26 Dec 2026 · 15:13 UTC", ours:true, txt:"The search with 4 squares ends: 15.1 billion starts, and all reach the highway. We post it at 15:16 UTC, together with the search for 8 squares (65.7 billion boards, plus 1.3 billion in shorter lists)."}
+    ],
+    creditsTitle:"Credits",
+    creditsSub:"ideas, prior results, verification and authorship",
+    creditsPriorTitle:"Researchers & prior work",
+    creditsPeople:[
+      "<b>Chris Langton</b> (1986) — original rule of Langton's ant.",
+      "<b>Benjamin Gundersen</b> — first finite highway-free start (741 squares) and the folding proof argument.",
+      "<b>offroad-ant</b> — double-lap formulation and the first two starts with 10 squares.",
+      "<b>Peiyuan Cai</b> — first 12-square start and paper from which we learned the folding and double-lap proof.",
+      "<b>Bartosz Naskręcki</b> — first 9-square start (from which our two 9-square starts grew) and the public list at <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">nasqret.github.io/langton</a>.",
+      "<b>Oliver Boersma</b> — complete search of 4 squares in 21 × 21 (<a href=\"https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near\" target=\"_blank\" rel=\"noopener\">langtons-ant-4x4</a>, now also in Lean) and nine slow starts used as test cases.",
+      "<b>Qunxing</b> — computer proof that up to 3 black squares always reach the highway (<a href=\"https://github.com/Mutsu-Saki-841/Langton-Highway\" target=\"_blank\" rel=\"noopener\">Langton-Highway</a>).",
+      "<b>Kenichi Osaki</b> — exhaustive small-box searches up to 6 in 13 × 13, 7 in 11 × 11, and 9 in 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
+    ],
+    creditsTeamTitle:"Author, AI tools & licence",
+    creditsAuthor:"<b>Author:</b> Henrique Balieiro (“Clark”), who started and steered the project; asked, before anything was posted, for ten checks by different methods and for at least five more by a second AI; asked for the discovery and posting times to be recorded exactly; and approved the public releases.",
+    creditsAI:"<b>AI contributions:</b> <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
+    creditsRepo:"<b>Repository &amp; licence:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT Licence</a>.",
+    creditsCite:"<b>To cite:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 December 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
+    footer:"Self-contained page · zero external scripts, fonts or trackers · MIT Licence · 26 December 2026"
+  },
+
+  pt:{
+    langAttr:"pt-BR",
+    locale:"pt-BR",
+    pageTitle:"A formiga de Langton sem estrada — Henrique Balieiro",
+    skip:"Ir para o conteúdo",
+    bannerBadge:"PRÉVIA PRIVADA",
+    bannerText:"para aprovação de Clark — nada disto está publicado",
+    brand:"A formiga sem estrada",
+    navLabel:"Seções",
+    navNine:"9 casas",
+    navTen:"10 casas",
+    navTry:"Teste você",
+    navProofs:"Provas",
+    navSearches:"Buscas",
+    navTimeline:"Linha do tempo",
+    navCredits:"Créditos",
+    badge:"19 começos provados em Lean 4 (+ o começo de 9 casas de Naskręcki)",
+    heroTitle:"A formiga de Langton <em>sem estrada</em>",
+    heroLead:"Numa casa branca a formiga vira à direita; numa preta, à esquerda. Ela troca a cor da casa e anda um passo. Saindo do chão vazio, depois de uns 10 mil passos ela começa a “estrada”: as mesmas 104 viradas para sempre, em diagonal.",
+    heroFounder:"Em 16/12/2026, <b>Benjamin Gundersen</b> publicou o primeiro começo finito em que ela <b>nunca</b> faz a estrada (741 casas pretas), com prova em Lean. Desde então a corrida é achar o menor.",
+    heroAuthor:"Aqui estão os começos de <b>Henrique Balieiro</b>: <b>2 com 9 casas</b> e <b>17 com 10</b> — ambos empates, não recordes — todos com prova checada no Lean 4, junto com o começo de 9 casas de <b>Bartosz Naskręcki</b> para comparar.",
+    liveBoard:"Tabuleiro ao vivo",
+    statSteps:"passos",
+    statBlack:"casas pretas",
+    statStart:"começo",
+    btnPlay:"▶ Andar",
+    btnPause:"❚❚ Pausar",
+    btnStep1:"+1 passo",
+    btnRestart:"↺ Recomeçar",
+    btnJump300:"» 300 mil",
+    lblSpeed:"velocidade",
+    legendBlack:"casas pretas em rosa claro",
+    legendAnt:"formiga em âmbar",
+    legendNote:"Abre já no passo 300 mil, com a espiral formada; “Recomeçar” volta ao passo 0.",
+    legendReduced:"Movimento reduzido ativo: use “+1 passo”, “» 300 mil” ou “Andar” em ritmo mais calmo.",
+    galleryTitle:"Galeria de começos",
+    galleryCount:"20 tabuleiros",
+    groupNine:"9 casas · Henrique Balieiro",
+    groupRef:"9 casas · para comparar",
+    groupTen:"10 casas · 17 começos",
+    subNine:["Nine.lean · 03:22 UTC","Nine2.lean · 03:38 UTC"],
+    subNask:"Bartosz Naskręcki · 02:27 UTC · Naskrecki9.lean",
+    tagCompare:"comparar",
+    creditOurs:"Henrique Balieiro",
+    creditNask:"Bartosz Naskręcki (comparação)",
+    creditCustom:"Seu tabuleiro",
+    nineTitle:"9 casas pretas",
+    nineSub:"empate com o começo de Bartosz Naskręcki, publicado em 26/12/2026 às 02:27 UTC",
+    nine1Desc:"Achado às 03:12 UTC e publicado às 03:22 UTC de 26/12/2026. Prova: <code>lean/Nine.lean</code>.",
+    nine2Desc:"Achado às 03:17 UTC e publicado às 03:38 UTC de 26/12/2026. Prova: <code>lean/Nine2.lean</code>.",
+    naskCardTitle:"9 · Naskręcki",
+    naskDesc:"Primeiro começo com 9 casas, de <b>Bartosz Naskręcki</b> (26/12, 02:27 UTC). Conferido aqui com a mesma prova em Lean: <code>lean/Naskrecki9.lean</code>.",
+    actWatch:"Ver no tabuleiro",
+    actLoadTry:"Abrir no teste",
+    sameSpiralTitle:"Mesma espiral",
+    sameSpiralText:"Os nossos dois começos nasceram do de Bartosz Naskręcki: mantivemos as 5 primeiras casas na ordem em que a formiga chega nelas e buscamos mais 4. Os três fazem a mesma espiral — <b>3.504 + 512·m</b> passos na volta dupla <i>m</i> e <b>232</b> casas pretas a mais por volta. Cada um dos nossos mantém 7 das 9 casas daquele começo e troca <code>(4,11)</code> e <code>(3,14)</code>.",
+    tenTitle:"10 casas pretas",
+    tenSub:"17 começos, empate com os dois de offroad-ant (25/12/2026, 10:31 UTC)",
+    tenCard1:"começos diferentes dos dois de offroad-ant. Os dezenove começam com as mesmas três casas na ordem em que a formiga passa por elas: <code>(2,0)</code> <code>(3,3)</code> <code>(-2,1)</code>.",
+    tenCard2:"viradas num trecho de ligação que aparece uma vez por volta dupla nos começos 1 a 16 e nos três de 9 casas, e em nenhum dos 730 que estavam na lista pública (nos primeiros 40 mil passos de cada um).",
+    tenCard3Num:"5 tipos",
+    tenCard3:"de espiral, pelas peças de ligação: 1, 2 e 10–13 · 3 e 14 · 4–7 · 8, 9, 15 e 16 · e 17 (com peças próprias de 305 e 273 viradas).",
+    tryTitle:"Teste você",
+    trySub:"marque casas pretas no chão e veja se a formiga faz a estrada (checagem no navegador, não é prova formal)",
+    btnClear:"Limpar",
+    editorHint:"Clique ou toque nas casas para alternar preto/branco. Sem mouse: use Tab até a grade, mova com as setas e marque com Espaço ou Enter. A formiga começa em (0,0) olhando para o norte.",
+    tryIntro:"Marque as casas no tabuleiro ou cole coordenadas (x,y) abaixo. x cresce para leste, y para norte; a formiga sai de (0,0) olhando para o norte, em casa branca.",
+    presetsLabel:"Atalhos:",
+    presetEmpty:"Chão vazio",
+    coordsLabel:"Casas pretas (x,y) — sincronizadas com a grade",
+    btnRun2M:"Rodar 2 milhões de passos",
+    btnDropLast:"Tirar a última casa e rodar",
+    btnWatchCustom:"Ver no tabuleiro ao vivo",
+    running:"rodando…",
+    resHighway:(est,n)=>`<span class="nao">Virou estrada</span> a partir do passo ${est} (${n} ${n===1?"casa":"casas"}).`,
+    resOut:(t)=>`Saiu da área de teste 4096×4096 no passo ${t}.`,
+    resFar:"O teste só aceita casas a até 2.000 de distância do ponto de partida em cada direção.",
+    resNoHwy:(n,b)=>`<span class="ok">Sem estrada em 2.000.000 de passos</span> (${n} ${n===1?"casa":"casas"}, ${b} pretas no fim). Isto não é prova: o “para sempre” pede uma prova como as nossas em Lean.`,
+    resDropPrefix:"Sem a última casa: ",
+    resEmptyDrop:"Não há nenhuma casa para retirar.",
+    cursorState:(x,y,on,cnt)=>`(${x}, ${y}) · ${on?"preta":"branca"} · ${cnt} marcadas`,
+    proofsTitle:"Provas",
+    proofsSub:"verificação formal independente no Lean 4",
+    proofsIntro:"Cada começo tem um arquivo Lean 4 que se sustenta sozinho (só a biblioteca básica, sem <code>sorry</code> e sem <code>native_decide</code>; axiomas: <code>propext</code>, <code>Classical.choice</code> e <code>Quot.sound</code>). Para confiar, basta ler a regra no topo e os dois teoremas no fim:",
+    leanTopLeft:"Lean 4.20.0 · prova isolada só com a biblioteca básica",
+    leanTopRight:"sem sorry · sem native_decide",
+    proofsIdea:"<b>Por que é para sempre:</b> a partir do passo 14.329 no máximo, a caminhada se divide em voltas duplas que montam paredes retas ligadas por peças sempre iguais (cada volta começa 4 casas mais para fora). Dobrando a parte externa do tabuleiro 4 casas para dentro, cada casa visitada na volta <i>m+1</i> cai exatamente sobre a casa correspondente da volta <i>m</i> — então as viradas nunca ficam periódicas.",
+    proofsChecks:"<b>Outras conferências:</b> os 19 começos também passaram por outros testes, entre eles 5 bilhões de passos só com a regra, o mesmo caminho em nove linguagens de programação, 1 bilhão de passos desfeitos até voltar ao começo exato, uma casa tirada de cada vez (188 tabuleiros, e a estrada volta em todos) e 10 trilhões de passos com um simulador mais rápido. Uma segunda IA conferiu os 19 com programas próprios, e a <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">página de Naskręcki</a> confirma cada um com um verificador próprio. Só as provas falam do “para sempre”.",
+    leanFilesHeading:"Arquivos Lean 4 (20 provas isoladas no GitHub)",
+    linkProvePy:"prove.py (verificador em Python)",
+    leanOur9:"nosso 9",
+    leanRef9:"Naskręcki",
+    leanOur10:"10 casas",
+    searchesTitle:"O que procuramos",
+    searchesSub:"duas grandes buscas por computador, com limites exatos (nenhuma é prova formal)",
+    s8Tag:"Busca 01 · 8 casas (e menos)",
+    s8Title:"65,7 bilhões de tabuleiros a partir de 13 inícios conhecidos",
+    s8Body1:"Os 164 começos conhecidos sem estrada até 60 casas (públicos e nossos, todos aceitos por <code>prove.py</code>) têm apenas <b>13 inícios diferentes de 4 casas</b>. Completando cada um com mais 4 casas dentro dos limites fixos (≤ 2.100 passos entre casas, até o passo 5.100, caixa <code>-46 ≤ x, y ≤ 45</code>, sem pôr casa no caminho de uma estrada que já se repetiu três vezes), foram <b>65.669.858.845</b> tabuleiros (4,5 bilhões a partir do início de Naskręcki). As listas menores, de 8 a 4 casas, somam mais <b>1,3 bilhão</b>.",
+    s8Body2:"<b>Nenhum começo sem estrada foi encontrado.</b> Um segundo programa, escrito à parte, contou de novo os tabuleiros dos treze inícios. Um terceiro, escrito só a partir das regras, contou os de três deles. Os números são os mesmos.",
+    s8Caveat:"<b>Isto não prova que não exista.</b> Tabuleiros descartados quando nenhuma espiral apareceu não foram seguidos até a estrada; começos com outro início, que desviem uma estrada já formada, saiam da caixa ou demorem mais para virar espiral ficariam de fora.",
+    s8DetailsSummary:"Ver os 13 inícios de 4 casas (65.669.858.845 tabuleiros) e listas menores",
+    thFourSq:"4 primeiras casas",
+    thBoards:"Tabuleiros (8 casas)",
+    thNoHwy:"Achados",
+    tdNone:"nenhum",
+    tdAll13:"Todos os treze",
+    tdNaskNote:" (Naskręcki)",
+    s8Shorter:"Listas menores (1 a 3 casas somadas): <b>334.363.233</b> (8 casas) · <b>294.020.141</b> (7) · <b>272.148.389</b> (6) · <b>242.529.510</b> (5) · <b>174.900.369</b> (4). Também não apareceu nenhum.",
+    linkSearchDocs:"searches/README.md",
+    s4Tag:"Busca 02 · 4 casas",
+    s4Title:"15,1 bilhões de começos — todos chegam à estrada",
+    s4Body1:"Com até 3 casas pretas a formiga sempre chega à estrada (<b>Qunxing</b>). Com 4 casas, <b>Oliver Boersma</b> resolveu toda a caixa 21 × 21 (agora também em Lean). Fomos mais longe seguindo o caminho da formiga — pondo quatro casas, uma de cada vez, sempre onde a formiga pisa pela primeira vez, com:",
+    s4Rules:[
+      "passo no máximo <b>9.000</b>;",
+      "formiga dentro da caixa <code>-64 ≤ x, y ≤ 64</code>;",
+      "no máximo <b>2.100</b> passos após a casa anterior ou após o último instante em que estava construindo parede reta, o que vier por último."
+    ],
+    s4Body2:"Isso dá exatamente <b>15.140.616.345</b> começos (<b>14.622.025.414</b> com ao menos uma casa fora da caixa 21 × 21 de Boersma). Seguimos cada um até a estrada estar garantida para sempre: <b>nenhum escapa dela</b>. O mais lento, <code>(11,7) (4,18) (43,36) (43,42)</code>, entra na estrada a partir do passo <b>409.885</b>.",
+    s4Caveat:"<b>Busca por computador, não é prova formal.</b> Não diz nada sobre começos de 4 casas fora desses limites, e ninguém de fora repetiu a rodada ainda.",
+    linkSearch4Docs:"Regras exatas e testes",
+    s910Label:"9 e 10 casas",
+    s910Text:"<b>9 casas:</b> mantivemos as 5 primeiras casas do começo de Naskręcki e somamos mais 4, dentro dos mesmos limites: <b>3,0 bilhões</b> de tabuleiros. Apareceram aquele começo, os nossos dois e nada mais. Em 25/12, mais de 6 bilhões de tabuleiros com inícios antigos não tinham dado nenhum. <b>10 casas:</b> nos começos 1 a 15, guardamos as caminhadas que pareciam espiral por mais tempo e testamos cada próxima casa. Os começos 16 e 17 vieram de completar de todas as formas inícios já conhecidos, dentro de limites fixos: <b>437 milhões</b> de tabuleiros deram o 16 e <b>10,2 bilhões</b> deram o 17. Outros <b>15,3 bilhões</b> não deram nada novo.",
+    timelineTitle:"Linha do tempo",
+    timelineSub:"Todos os horários em UTC",
+    timeline:[
+      {t:"16/12/2026", ours:false, txt:"Benjamin Gundersen publica o primeiro começo finito sem estrada (741 casas pretas), provado em Lean com o argumento da dobradura."},
+      {t:"24/12/2026", ours:false, txt:"Peiyuan Cai publica o primeiro começo de 12 casas e o artigo explicando a dobradura e as voltas duplas."},
+      {t:"25/12/2026 · 07:41–07:58 UTC", ours:true, txt:"Nossos começos de 10 casas nº 1 a 14 saem da busca (nº 15 às 13:01, nº 16 às 17:36 e nº 17 perto das 18:57 UTC)."},
+      {t:"25/12/2026 · 10:31 UTC", ours:false, txt:"offroad-ant publica os dois primeiros começos com 10 casas pretas."},
+      {t:"25/12/2026 · 18:44 UTC", ours:true, txt:"Publicamos os começos 1 a 16 de 10 casas (e o nº 17 às 22:16 UTC), todos diferentes dos de offroad-ant e provados em Lean 4."},
+      {t:"26/12/2026 · 02:27 UTC", ours:false, txt:"Bartosz Naskręcki publica o primeiro começo com 9 casas pretas."},
+      {t:"26/12/2026 · 03:12 e 03:17 UTC", ours:true, txt:"Nossos dois começos de 9 casas saem da busca de 3,0 bilhões; publicados às 03:22 e 03:38 UTC com provas em Lean 4 (e Naskrecki9.lean)."},
+      {t:"26/12/2026 · 03:43 UTC", ours:false, txt:"A página de Bartosz Naskręcki lista os 18 começos que tínhamos enviado até ali, cada um confirmado com um verificador próprio. O último entra às 03:56 UTC."},
+      {t:"26/12/2026 · 12:32 UTC", ours:false, txt:"A página de Bartosz Naskręcki põe a nossa busca de 8 casas na pergunta em aberto sobre o menor começo."},
+      {t:"26/12/2026 · 15:13 UTC", ours:true, txt:"Termina a busca de 4 casas: 15,1 bilhões de começos, e todos chegam à estrada. Publicamos às 15:16 UTC, junto com a de 8 casas (65,7 bilhões de tabuleiros, mais 1,3 bilhão em listas menores)."}
+    ],
+    creditsTitle:"Créditos",
+    creditsSub:"ideias, resultados anteriores, verificação e autoria",
+    creditsPriorTitle:"Quem veio antes",
+    creditsPeople:[
+      "<b>Chris Langton</b> (1986) — regra original da formiga de Langton.",
+      "<b>Benjamin Gundersen</b> — primeiro começo finito sem estrada (741 casas) e argumento da dobradura.",
+      "<b>offroad-ant</b> — formulação em voltas duplas e os dois primeiros começos com 10 casas.",
+      "<b>Peiyuan Cai</b> — primeiro começo de 12 casas e artigo pelo qual aprendemos a dobradura e as voltas duplas.",
+      "<b>Bartosz Naskręcki</b> — primeiro começo de 9 casas (de onde nasceram os nossos dois) e a lista pública em <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">nasqret.github.io/langton</a>.",
+      "<b>Oliver Boersma</b> — busca completa de 4 casas em 21 × 21 (<a href=\"https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near\" target=\"_blank\" rel=\"noopener\">langtons-ant-4x4</a>, agora também em Lean) e nove começos lentos usados como teste.",
+      "<b>Qunxing</b> — prova por computador de que até 3 casas pretas sempre chegam à estrada (<a href=\"https://github.com/Mutsu-Saki-841/Langton-Highway\" target=\"_blank\" rel=\"noopener\">Langton-Highway</a>).",
+      "<b>Kenichi Osaki</b> — buscas completas em caixas pequenas: até 6 em 13 × 13, 7 em 11 × 11 e 9 em 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
+    ],
+    creditsTeamTitle:"Autoria, IAs e licença",
+    creditsAuthor:"<b>Autoria:</b> Henrique Balieiro (“Clark”), que iniciou e conduziu o projeto; pediu, antes de qualquer publicação, dez conferências por métodos diferentes e pelo menos mais cinco por uma segunda IA; pediu que os horários das descobertas e das publicações fossem registrados com exatidão; e aprovou as publicações.",
+    creditsAI:"<b>Uso de IA:</b> <b>Claude</b> (Anthropic) achou os começos, escreveu os programas e as provas em Lean, fez a busca de 8 casas e revisou os textos. <b>Antigravity</b> (Google) escreveu e rodou a busca de 4 casas, conferiu os começos com programas próprios e desenhou esta página.",
+    creditsRepo:"<b>Repositório e licença:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">Licença MIT</a>.",
+    creditsCite:"<b>Para citar:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 de dezembro de 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
+    footer:"Página autossuficiente · sem scripts externos, fontes externas ou contadores · Licença MIT · 26/12/2026"
+  }
+};
+
+/* =========================================================================
+   ESTADO, I18N E ACESSIBILIDADE
+   ========================================================================= */
+const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
+function prefereMenosMov(){return !!(reducedMotion&&reducedMotion.matches);}
+
+let LANG="en";
+function T(){return TEXTS[LANG];}
+function fmt(n){return n.toLocaleString(T().locale);}
+
+/* Ícones SVG da galeria */
+function icone(casas){
+  const xs=casas.map(c=>c[0]),ys=casas.map(c=>c[1]);
+  xs.push(0);ys.push(0);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const w=Math.max(x1-x0,y1-y0)+1;
+  const p=casas.map(([x,y])=>`M${x-x0} ${y1-y}h1v1h-1z`).join("");
+  return `<svg viewBox="-0.5 -0.5 ${w+1} ${w+1}" aria-hidden="true"><path fill="currentColor" d="${p}"/><circle cx="${-x0+.5}" cy="${y1+.5}" r=".45" fill="#f4ab5e"/></svg>`;
+}
+function formataCasas(casas){return casas.map(([x,y])=>`(${x},${y})`).join(" ");}
+
+const gal=document.getElementById("galeria");
+const botoes=[],mapaBotoes=new Map();
+let grpNoveEl,grpRefEl,grpDezEl,noveSubEls=[],naskSubEl,naskTagEl;
+
+function constroiGaleria(){
+  gal.innerHTML="";botoes.length=0;mapaBotoes.clear();noveSubEls=[];
+
+  grpNoveEl=document.createElement("div");grpNoveEl.className="grupo";gal.appendChild(grpNoveEl);
+  const wNove=document.createElement("div");wNove.className="grade-nove";gal.appendChild(wNove);
+  NOVE.forEach(([nome,s],idx)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="destaque-nove";
+    b.innerHTML=`${icone(lerCasas(s))}<span class="meta-btn"><strong>${nome}</strong><small></small></span>`;
+    noveSubEls.push(b.querySelector("small"));
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>escolhe(nome,lerCasas(s),b,300000,"ours");
+    wNove.appendChild(b);botoes.push(b);mapaBotoes.set(nome,{b,s,kind:"ours"});
+  });
+
+  grpRefEl=document.createElement("div");grpRefEl.className="grupo";gal.appendChild(grpRefEl);
+  const wRef=document.createElement("div");wRef.className="grade-ref";gal.appendChild(wRef);
+  {
+    const [nome,s]=NASKRECKI;
+    const b=document.createElement("button");
+    b.type="button";b.className="destaque-ref";
+    b.innerHTML=`${icone(lerCasas(s))}<span class="meta-btn"><strong>9 · ${nome}<span class="tag-ref"></span></strong><small></small></span>`;
+    naskTagEl=b.querySelector(".tag-ref");
+    naskSubEl=b.querySelector("small");
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>escolhe(nome,lerCasas(s),b,300000,"nask");
+    wRef.appendChild(b);botoes.push(b);mapaBotoes.set(nome,{b,s,kind:"nask"});
+  }
+
+  grpDezEl=document.createElement("div");grpDezEl.className="grupo";gal.appendChild(grpDezEl);
+  const wDez=document.createElement("div");wDez.className="grade-dez";gal.appendChild(wDez);
+  DEZ.forEach(([nome,s])=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.innerHTML=`${icone(lerCasas(s))}<span>${nome}</span>`;
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>escolhe(nome,lerCasas(s),b,300000,"ours");
+    wDez.appendChild(b);botoes.push(b);mapaBotoes.set(nome,{b,s,kind:"ours"});
+  });
+}
+
+function constroiLinksLean(){
+  const cont=document.getElementById("listaLean");
+  cont.innerHTML="";
+  const t=T();
+  const itens=[
+    ["Nine.lean", t.leanOur9+" #1", "destaque"],
+    ["Nine2.lean", t.leanOur9+" #2", "destaque"],
+    ["Naskrecki9.lean", t.leanRef9, "ref"]
+  ];
+  for(let i=1;i<=17;i++){
+    const num=String(i).padStart(2,"0");
+    itens.push([`Start${num}.lean`, `${t.leanOur10} #${i}`, ""]);
+  }
+  for(const [arq,sub,cls] of itens){
+    const a=document.createElement("a");
+    a.className="lean-link"+(cls?" "+cls:"");
+    a.href=`${REPO}/blob/main/lean/${arq}`;
+    a.target="_blank";
+    a.rel="noopener";
+    a.innerHTML=`<span>${arq}</span><small>${sub}</small>`;
+    cont.appendChild(a);
+  }
+}
+
+function renderTabelaOito(){
+  const tb=document.getElementById("tabOitoBody");
+  const t=T();
+  tb.innerHTML=OITO_PORTAS.map(([coord,cnt,flag])=>
+    `<tr><td class="coord-col">${coord}${flag==="nask"?t.tdNaskNote:""}</td><td class="num-col">${fmt(cnt)}</td><td>${t.tdNone}</td></tr>`
+  ).join("")+
+  `<tr class="total"><td>${t.tdAll13}</td><td class="num-col">${fmt(OITO_TOTAL)}</td><td>${t.tdNone}</td></tr>`;
+}
+
+function aplicaIdioma(lang){
+  LANG=lang;
+  const t=T();
+  document.documentElement.lang=t.langAttr;
+  document.title=t.pageTitle;
+  document.getElementById("btnEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  document.getElementById("btnPt").setAttribute("aria-pressed",lang==="pt"?"true":"false");
+  document.getElementById("navMain").setAttribute("aria-label",t.navLabel);
+
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const k=el.dataset.t;
+    if(t[k]!==undefined)el.textContent=t[k];
+  });
+  document.querySelectorAll("[data-h]").forEach(el=>{
+    const k=el.dataset.h;
+    if(t[k]!==undefined)el.innerHTML=t[k];
+  });
+
+  document.getElementById("play").textContent=rodando?t.btnPause:t.btnPlay;
+  document.getElementById("legendaNota").textContent=prefereMenosMov()?t.legendReduced:t.legendNote;
+
+  grpNoveEl.textContent=t.groupNine;
+  grpRefEl.textContent=t.groupRef;
+  grpDezEl.textContent=t.groupTen;
+  noveSubEls.forEach((el,i)=>{el.textContent=t.subNine[i];});
+  naskTagEl.textContent=t.tagCompare;
+  naskSubEl.textContent=t.subNask;
+
+  document.getElementById("s4Rules").innerHTML=t.s4Rules.map(r=>`<li>${r}</li>`).join("");
+  document.getElementById("timelineList").innerHTML=t.timeline.map(it=>
+    `<li${it.ours?' class="nosso"':""}><time>${it.t}</time><span class="item-texto">${it.txt}</span></li>`
+  ).join("");
+  document.getElementById("creditsPeople").innerHTML=t.creditsPeople.map(p=>`<li>${p}</li>`).join("");
+
+  constroiLinksLean();
+  renderTabelaOito();
+  atualizaCreditoAtual();
+  if(F)desenha();
+  atualizaCursorInfo();
+}
+
+/* =========================================================================
+   VISOR PRINCIPAL (OBSERVATÓRIO)
+   ========================================================================= */
+const tela=document.getElementById("tela"),cx=tela.getContext("2d");
+let F=null,rodando=false,atual=null,rafId=0,ultimoTick=0;
+const VEL=[50,300,1500,6000,25000,100000,400000];
+
+function atualizaCreditoAtual(){
+  if(!atual)return;
+  const t=T();
+  const c=atual.kind==="nask"?t.creditNask:atual.kind==="custom"?t.creditCustom:t.creditOurs;
+  document.getElementById("creditoAtual").textContent=c;
+  if(atual.kind==="custom"){
+    document.getElementById("nome").textContent=t.creditCustom;
+    document.getElementById("pilula").textContent=t.creditCustom;
+  }
+}
+
+function escolhe(nome,casas,b,adianta,kind){
+  botoes.forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));
+  atual={nome,casas,kind:kind||"ours"};
+  F=nova(casas);
+  if(adianta)passo(F,adianta);
+  document.getElementById("nome").textContent=nome;
+  document.getElementById("pilula").textContent=nome;
+  atualizaCreditoAtual();
+  desenha();
+}
+
+function desenha(){
+  const W=tela.width;cx.fillStyle="#0f0e11";cx.fillRect(0,0,W,W);if(!F)return;
+  const pad=3,x0=F.minx-pad,x1=F.maxx+pad,y0=F.miny-pad,y1=F.maxy+pad;
+  const lado=Math.max(x1-x0,y1-y0)+1,s=W/lado;
+  if(s>=2){
+    cx.fillStyle="#eed0df";
+    for(let y=y0;y<=y1;y++){
+      const r=(y+C)*N;
+      for(let x=x0;x<=x1;x++){
+        if(F.g[r+x+C])cx.fillRect((x-x0)*s,(y1-y)*s,Math.ceil(s),Math.ceil(s));
+      }
+    }
+  }else{
+    const img=cx.createImageData(W,W),px=img.data;
+    for(let j=0;j<W;j++){
+      const y=y1-Math.floor(j/s);const r=(y+C)*N;
+      for(let i=0;i<W;i++){
+        const x=x0+Math.floor(i/s);const o=(j*W+i)*4;
+        if(F.g[r+x+C]){px[o]=238;px[o+1]=208;px[o+2]=223;px[o+3]=255;}
+        else{px[o]=15;px[o+1]=14;px[o+2]=17;px[o+3]=255;}
+      }
+    }
+    cx.putImageData(img,0,0);
+  }
+  cx.fillStyle="#f4ab5e";const r=Math.max(3,s*.45);
+  cx.beginPath();cx.arc((F.x-x0+.5)*s,(y1-F.y+.5)*s,r,0,7);cx.fill();
+  document.getElementById("passos").textContent=fmt(F.t);
+  document.getElementById("pretas").textContent=fmt(F.pretas);
+}
+
+function laco(ts){
+  if(!rodando||!F)return;
+  const reduzir=prefereMenosMov();
+  if(!reduzir||ts-ultimoTick>=220){
+    ultimoTick=ts;
+    passo(F,VEL[+document.getElementById("vel").value]);
+    desenha();
+    if(F.fora){
+      rodando=false;
+      document.getElementById("play").textContent=T().btnPlay;
+      return;
+    }
+  }
+  rafId=requestAnimationFrame(laco);
+}
+
+document.getElementById("play").onclick=()=>{
+  rodando=!rodando;
+  document.getElementById("play").textContent=rodando?T().btnPause:T().btnPlay;
+  if(rodando){ultimoTick=0;rafId=requestAnimationFrame(laco);}
+  else if(rafId)cancelAnimationFrame(rafId);
+};
+document.getElementById("passo1").onclick=()=>{if(F&&!F.fora){passo(F,1);desenha();}};
+document.getElementById("reinicia").onclick=()=>{if(atual){F=nova(atual.casas);desenha();}};
+document.getElementById("salta300").onclick=()=>{if(atual){F=nova(atual.casas);passo(F,300000);desenha();}};
+
+/* =========================================================================
+   EDITOR INTERATIVO "TESTE VOCÊ" (CLIQUE, TOQUE E TECLADO)
+   ========================================================================= */
+const edCanvas=document.getElementById("editorCanvas");
+const edx=edCanvas.getContext("2d");
+const entradaEl=document.getElementById("entrada");
+const resEl=document.getElementById("resultado");
+let edHalf=16; // 33x33 (-16..16) ou 8 -> 17x17 (-8..8)
+let edCasas=[];
+let curX=0,curY=0,edFocado=false;
+
+function dedupCasas(lista){
+  const seen=new Set(),out=[];
+  for(const [x,y] of lista){
+    const k=x+","+y;
+    if(!seen.has(k)){seen.add(k);out.push([x,y]);}
+  }
+  return out;
+}
+function setZoom(half){
+  edHalf=half;
+  document.getElementById("zoom17").setAttribute("aria-pressed",half===8?"true":"false");
+  document.getElementById("zoom33").setAttribute("aria-pressed",half===16?"true":"false");
+  curX=Math.max(-edHalf,Math.min(edHalf,curX));
+  curY=Math.max(-edHalf,Math.min(edHalf,curY));
+  desenhaEditor();
+  atualizaCursorInfo();
+}
+function sincronizaDoTexto(){
+  edCasas=dedupCasas(lerCasas(entradaEl.value));
+  const precisaGrande=edCasas.some(([x,y])=>Math.abs(x)>8||Math.abs(y)>8);
+  if(precisaGrande&&edHalf<16){
+    edHalf=16;
+    document.getElementById("zoom17").setAttribute("aria-pressed","false");
+    document.getElementById("zoom33").setAttribute("aria-pressed","true");
+  }
+  desenhaEditor();
+  atualizaCursorInfo();
+}
+function sincronizaParaTexto(){
+  entradaEl.value=formataCasas(edCasas);
+  desenhaEditor();
+  atualizaCursorInfo();
+}
+function alternaCasa(x,y){
+  const idx=edCasas.findIndex(([a,b])=>a===x&&b===y);
+  if(idx>=0)edCasas.splice(idx,1);
+  else edCasas.push([x,y]);
+  curX=x;curY=y;
+  sincronizaParaTexto();
+}
+function atualizaCursorInfo(){
+  const on=edCasas.some(([a,b])=>a===curX&&b===curY);
+  document.getElementById("cursorInfo").textContent=T().cursorState(curX,curY,on,edCasas.length);
+}
+function desenhaEditor(){
+  const W=edCanvas.width;
+  const cells=edHalf*2+1;
+  const cell=W/cells;
+  edx.fillStyle="#110f15";
+  edx.fillRect(0,0,W,W);
+
+  // Linhas da grade e eixos
+  edx.strokeStyle="rgba(196,158,196,.12)";
+  edx.lineWidth=1;
+  for(let i=0;i<=cells;i++){
+    const p=Math.round(i*cell)+.5;
+    edx.beginPath();edx.moveTo(p,0);edx.lineTo(p,W);edx.stroke();
+    edx.beginPath();edx.moveTo(0,p);edx.lineTo(W,p);edx.stroke();
+  }
+  // Eixos x=0 e y=0
+  const ox=(edHalf+.5)*cell,oy=(edHalf+.5)*cell;
+  edx.strokeStyle="rgba(179,139,224,.28)";
+  edx.beginPath();edx.moveTo(ox,0);edx.lineTo(ox,W);edx.stroke();
+  edx.beginPath();edx.moveTo(0,oy);edx.lineTo(W,oy);edx.stroke();
+
+  // Casas pretas marcadas
+  edx.fillStyle="#eed0df";
+  for(const [x,y] of edCasas){
+    if(Math.abs(x)>edHalf||Math.abs(y)>edHalf)continue;
+    const px=(x+edHalf)*cell+1;
+    const py=(edHalf-y)*cell+1;
+    edx.fillRect(px,py,Math.max(2,cell-2),Math.max(2,cell-2));
+  }
+
+  // Formiga na origem (0,0) apontando para o norte
+  const ax=(edHalf+.5)*cell,ay=(edHalf+.5)*cell,ar=Math.max(3.5,cell*.34);
+  edx.fillStyle="#f4ab5e";
+  edx.beginPath();
+  edx.moveTo(ax,ay-ar);
+  edx.lineTo(ax+ar*.82,ay+ar*.85);
+  edx.lineTo(ax-ar*.82,ay+ar*.85);
+  edx.closePath();
+  edx.fill();
+
+  // Cursor (teclado ou última célula clicada)
+  const cxp=(curX+edHalf)*cell+1;
+  const cyp=(edHalf-curY)*cell+1;
+  edx.strokeStyle=edFocado?"#df91b2":"rgba(223,145,178,.55)";
+  edx.lineWidth=edFocado?2.4:1.5;
+  edx.strokeRect(cxp,cyp,Math.max(2,cell-2),Math.max(2,cell-2));
+}
+
+function posNoEditor(ev){
+  const rect=edCanvas.getBoundingClientRect();
+  const cells=edHalf*2+1;
+  const gx=Math.floor(((ev.clientX-rect.left)/rect.width)*cells);
+  const gy=Math.floor(((ev.clientY-rect.top)/rect.height)*cells);
+  const x=Math.max(-edHalf,Math.min(edHalf,gx-edHalf));
+  const y=Math.max(-edHalf,Math.min(edHalf,edHalf-gy));
+  return [x,y];
+}
+edCanvas.addEventListener("click",ev=>{
+  const [x,y]=posNoEditor(ev);
+  alternaCasa(x,y);
+});
+edCanvas.addEventListener("focus",()=>{edFocado=true;desenhaEditor();atualizaCursorInfo();});
+edCanvas.addEventListener("blur",()=>{edFocado=false;desenhaEditor();});
+edCanvas.addEventListener("keydown",ev=>{
+  let moved=false;
+  if(ev.key==="ArrowLeft"){curX=Math.max(-edHalf,curX-1);moved=true;}
+  else if(ev.key==="ArrowRight"){curX=Math.min(edHalf,curX+1);moved=true;}
+  else if(ev.key==="ArrowUp"){curY=Math.min(edHalf,curY+1);moved=true;}
+  else if(ev.key==="ArrowDown"){curY=Math.max(-edHalf,curY-1);moved=true;}
+  else if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();alternaCasa(curX,curY);return;}
+  if(moved){ev.preventDefault();desenhaEditor();atualizaCursorInfo();}
+});
+entradaEl.addEventListener("input",sincronizaDoTexto);
+document.getElementById("zoom17").onclick=()=>setZoom(8);
+document.getElementById("zoom33").onclick=()=>setZoom(16);
+document.getElementById("limparGrade").onclick=()=>{edCasas=[];sincronizaParaTexto();resEl.textContent="—";};
+
+/* Atalhos e testes */
+function rodaTeste(casas){
+  const t=T();
+  if(casas.some(([x,y])=>Math.max(Math.abs(x),Math.abs(y))>2000))return t.resFar;
+  const f=nova(casas),est=achaEstrada(f,2000000);
+  if(est>=0)return t.resHighway(fmt(est),casas.length);
+  if(f.fora)return t.resOut(fmt(f.t));
+  return t.resNoHwy(casas.length,fmt(f.pretas));
+}
+document.getElementById("testar").onclick=()=>{
+  const c=dedupCasas(lerCasas(entradaEl.value));
+  resEl.textContent=T().running;
+  setTimeout(()=>{resEl.innerHTML=rodaTeste(c);},20);
+};
+document.getElementById("tirar").onclick=()=>{
+  const c=dedupCasas(lerCasas(entradaEl.value));
+  if(!c.length){resEl.textContent=T().resEmptyDrop;return;}
+  const menor=c.slice(0,-1);
+  resEl.textContent=T().running;
+  setTimeout(()=>{resEl.innerHTML=T().resDropPrefix+rodaTeste(menor);},20);
+};
+document.getElementById("ver").onclick=()=>{
+  const c=dedupCasas(lerCasas(entradaEl.value));
+  escolhe(T().creditCustom,c,null,0,"custom");
+  document.getElementById("visor").scrollIntoView();
+};
+
+document.querySelectorAll("[data-abrir]").forEach(btn=>{
+  btn.onclick=()=>{
+    const alvo=mapaBotoes.get(btn.dataset.abrir);
+    if(alvo){escolhe(btn.dataset.abrir,lerCasas(alvo.s),alvo.b,300000,alvo.kind);document.getElementById("visor").scrollIntoView();}
+  };
+});
+document.querySelectorAll("[data-carregar]").forEach(btn=>{
+  btn.onclick=()=>{
+    const alvo=mapaBotoes.get(btn.dataset.carregar);
+    if(alvo){entradaEl.value=formataCasas(lerCasas(alvo.s));sincronizaDoTexto();resEl.textContent="—";document.getElementById("teste").scrollIntoView();}
+  };
+});
+document.querySelectorAll("[data-exemplo]").forEach(btn=>{
+  btn.onclick=()=>{
+    const k=btn.dataset.exemplo;
+    if(k==="vazio")entradaEl.value="";
+    else{const alvo=mapaBotoes.get(k);if(alvo)entradaEl.value=formataCasas(lerCasas(alvo.s));}
+    sincronizaDoTexto();resEl.textContent="—";
+  };
+});
+
+document.getElementById("btnEn").onclick=()=>aplicaIdioma("en");
+document.getElementById("btnPt").onclick=()=>aplicaIdioma("pt");
+if(reducedMotion&&reducedMotion.addEventListener){
+  reducedMotion.addEventListener("change",()=>{document.getElementById("legendaNota").textContent=prefereMenosMov()?T().legendReduced:T().legendNote;});
+}
+
+if(typeof window!=="undefined"&&!window.__TESTE__){
+  constroiGaleria();
+  aplicaIdioma("en");
+  escolhe(NOVE[0][0],lerCasas(NOVE[0][1]),botoes[0],300000,"ours");
+  sincronizaDoTexto();
+}
+</script>
+</body>
+</html>
