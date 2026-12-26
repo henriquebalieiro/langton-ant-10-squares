@@ -114,7 +114,7 @@ Then every reading of the next period is the same as in the period before, and s
 - None of the 136 known starts with at most 32 squares from which the highway never comes passes the test, in 2 million steps each.
 
 **Programs.** They are in [four](four/): the beginnings with three squares, the search on the graphics card, the part on the processor for the starts that take longer, and the tests.
-The search took about 8 hours on one NVIDIA GeForce RTX 5070.
+The search took about 8 hours on one graphics card.
 
 ## Who did what
 

@@ -114,7 +114,7 @@ Então cada leitura do próximo período é igual à do período anterior, e ass
 - Nenhum dos 136 começos conhecidos com até 32 casas em que a estrada nunca vem passa no teste, em 2 milhões de passos cada um.
 
 **Programas.** Estão em [four](four/): os inícios de três casas, a busca na placa de vídeo, a parte no processador para os começos que demoram mais e os testes.
-A busca levou cerca de 8 horas em uma NVIDIA GeForce RTX 5070.
+A busca levou cerca de 8 horas em uma placa de vídeo.
 
 ## Quem fez o quê
 
