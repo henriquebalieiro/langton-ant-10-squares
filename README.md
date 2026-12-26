@@ -45,7 +45,8 @@ The other limits are those of [the search for 9](#the-search-for-9) below.
 **And with 8 or fewer?** We kept the first four squares of Naskręcki's start and added four others in every way, within the same limits: 4.5 billion boards.
 We also took the first five, six and seven squares of the 136 starts with at most 60 squares that we have, this one included,
 and added three, two and one: 0.3 billion boards. The same beginnings, cut shorter and completed to 7, 6, 5 and 4 squares, make another 1.0 billion.
-None of these boards avoids the highway. **This is not a proof that there is none.**
+The search found no start that avoids the highway. **This is not a proof that there is none.**
+(Corrected on 26 December. We had written that none of these boards avoids the highway. But a board was dropped when no spiral set in, and not followed to the highway.)
 
 ## Ten black squares
 
@@ -179,7 +180,7 @@ This is what we had tried:
 - The other 526 million were grown one square at a time from the most promising boards, so the choice of boards was ours.
   A few of these may have come up in more than one round.
 
-The limits of the complete part: everything stays within 45 squares of the origin; no square is put in the way of a highway that has already repeated three times;
+The limits of the complete part: everything stays in the box -46 <= x, y <= 45; no square is put in the way of a highway that has already repeated three times;
 and a board is dropped when, in the first 16,000 steps after its last square, 1,700 steps go by without a piece of straight wall.
 In the starts with 10 to 12 squares that we knew by then, the longest such wait is 1,461 steps. A spiral that needs longer to begin, or of a quite different kind,
 would have been missed. The same limits hold for the two searches that gave starts 16 and 17.
