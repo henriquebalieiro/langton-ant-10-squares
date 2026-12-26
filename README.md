@@ -20,8 +20,6 @@ and number 17 around 18:57 UTC. offroad-ant published the first two starts with 
 and may well have found them even earlier. All seventeen are different from those two. All nineteen begin with the same three squares,
 in the order in which the ant reaches them: (2,0) (3,3) (-2,1).
 
-So both are ties, not records.
-
 Starts 1 to 16 were posted here on 25 December 2026 at 18:44 UTC, and start 17 at 22:16 UTC.
 Of the starts with 9 squares, number 1 was posted on 26 December at 03:22 UTC and number 2 at 03:38 UTC.
 
