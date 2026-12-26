@@ -83,7 +83,7 @@ RRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRLRRLRRRRLLLLRLRRRRLRRRRLLLL
 ```
 
 O começo 17 não contém esse trecho. A espiral dele é de outro tipo, com duas peças de ligação, de 305 e de 273 giros, que os dezesseis primeiros não têm.
-Os três começos com 9 casas, achados depois, contêm o trecho, também uma vez por volta dupla.
+Os três primeiros começos com 9 casas, achados depois, contêm o trecho, também uma vez por volta dupla. Os quatro que Naskręcki publicou em 26 de dezembro, às 20:40 UTC, contêm o trecho duas vezes por volta dupla. Conferimos esses quatro por 1.000.000 de passos.
 
 Nem o trecho nem essas duas peças aparecem nos primeiros 40.000 passos dos 730 começos da lista pública, nem nos dos treze novos de offroad-ant
 (comparação feita em 25 de dezembro). Pelas peças, as dezessete espirais são de cinco tipos: começos 1, 2 e 10 a 13; começos 3 e 14; começos 4 a 7;

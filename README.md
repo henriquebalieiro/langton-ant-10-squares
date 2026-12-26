@@ -83,7 +83,7 @@ RRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRLRRLRRRRLLLLRLRRRRLRRRRLLLL
 ```
 
 Start 17 does not contain it. Its spiral is of another kind, with two connecting pieces, of 305 and 273 turns, that the first sixteen do not have.
-The three starts with 9 squares, found later, do contain the stretch, also once per double lap.
+The first three starts with 9 squares, found later, do contain the stretch, also once per double lap. The four that Naskręcki published on 26 December at 20:40 UTC contain it twice per double lap. We checked those four for 1,000,000 steps.
 
 Neither the stretch nor those two pieces appear in the first 40,000 steps of the 730 starts on the public list, nor of offroad-ant's thirteen new ones
 (compared on 25 December). By their pieces, the seventeen spirals are of five kinds: starts 1, 2 and 10 to 13; starts 3 and 14; starts 4 to 7;
