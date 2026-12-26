@@ -21,7 +21,7 @@ in the order in which the ant reaches them: (2,0) (3,3) (-2,1).
 So both are ties, not records.
 
 Starts 1 to 16 were posted here on 25 December 2026 at 18:44 UTC, and start 17 at 22:16 UTC.
-Of the starts with 9 squares, number 1 was posted on 26 December at 03:22 UTC and number 2 at 03:37 UTC.
+Of the starts with 9 squares, number 1 was posted on 26 December at 03:22 UTC and number 2 at 03:38 UTC.
 
 In every list below, the ant starts at (0,0) facing north. x grows to the east, y to the north. The ant's own square is white.
 
@@ -33,7 +33,7 @@ In every list below, the ant starts at (0,0) facing north. x grows to the east, 
 ```
 
 `nine.txt` has the same list. The Lean proofs are `lean/Nine.lean` for number 1 and `lean/Nine2.lean` for number 2.
-We checked Naskręcki's own start with the same proofs in Python and in Lean, and both accept it.
+We checked Naskręcki's own start with the same proofs in Python and in Lean, and both accept it. The Lean file is [Naskrecki9.lean](lean/Naskrecki9.lean).
 
 Both make the same spiral as Naskręcki's start: the same connecting pieces, 3,504 + 512·m steps in lap m, and 232 more black squares after each lap.
 Some of these pieces do not occur in any of our starts with 10 squares. Each of the two has seven squares in common with that start: two others take the place of (4,11) and (3,14).
@@ -147,7 +147,8 @@ Only the first two say anything about "forever".
 **A second opinion.** Another AI agent (in Google Antigravity), on another computer, checked the seventeen starts with 10 squares in six ways with programs of its own
 in Java, Python and JavaScript: 100 million steps; the same walk with a second program; 10 million steps and back; one square removed;
 the 500th double lap predicted and then reached; and its own proof by induction. It was asked not to open our programs or results, and reports that it did not.
-All seventeen passed. The starts with 9 squares are newer and have not had this check yet. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
+All seventeen passed. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
+On 26 December the two starts with 9 squares passed the same six tests. With them we sent a third board that does reach the highway, without saying so, and it was caught.
 
 ## How the starts with 10 squares were found
 
@@ -214,3 +215,7 @@ To cite this page:
 
 > Henrique Balieiro. *Langton's ant: new starts with nine and ten black squares.* 26 December 2026.
 > https://github.com/henriquebalieiro/langton-ant-10-squares
+
+## Licence
+
+[MIT](LICENSE). The ideas and the other starts named above belong to the people named there.
