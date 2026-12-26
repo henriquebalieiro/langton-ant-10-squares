@@ -87,6 +87,7 @@ Repeating a strip between two equal lists of crossings is an old idea from the t
 
 Squares that grow are known for other rules. In [Ants on the highway](https://arxiv.org/abs/2409.10124), Gajardo, Lutfalla and Rao show the ones drawn by LRRRRRLLR and LRRRRLLLRRRL.
 In [Sideways on the highways](https://arxiv.org/abs/2505.05426), Lutfalla makes LLRRRL draw a growing rectangle from a specially built pattern, and shows that such ants can have highways and other lasting behaviours side by side.
+The [Turmite Field Atlas](https://lcww1.github.io/turmite-field-atlas/studies/short-sweep/two-trillion/#square), by lcww1, has growing squares for LRRRLR, LRRRRLLR, LRLLLRRLRLL and LRLLLLLLLLRL, proved with a very similar idea, copying strips. The [geometry of that step](https://github.com/lcww1/turmite-lean/blob/6254776975736038c92a657c4c858a9938028877/docs/ExpandingStrips.md) is checked in Lean.
 For Langton's own ant, the first start that never leads to the highway was found by Benjamin Gundersen in December 2026, and the smallest ones known have nine black squares: see [the main page](../README.md).
 
 We looked for an earlier proof for LRRR or RLRR and found none. If you know of one, please open an issue, and we will say so here.

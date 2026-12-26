@@ -87,6 +87,7 @@ Repetir a faixa entre duas listas iguais de cruzamentos é uma ideia antiga da t
 
 Já se conheciam quadrados que crescem em outras regras. Em [Ants on the highway](https://arxiv.org/abs/2409.10124), Gajardo, Lutfalla e Rao mostram os que LRRRRRLLR e LRRRRLLLRRRL desenham.
 Em [Sideways on the highways](https://arxiv.org/abs/2505.05426), Lutfalla faz a LLRRRL desenhar um retângulo que cresce, a partir de um desenho montado para isso, e mostra que formigas assim podem ter, lado a lado, estradas e outros comportamentos que duram para sempre.
+O [Turmite Field Atlas](https://lcww1.github.io/turmite-field-atlas/studies/short-sweep/two-trillion/#square), de lcww1, tem quadrados que crescem em LRRRLR, LRRRRLLR, LRLLLRRLRLL e LRLLLLLLLLRL, provados com uma ideia muito parecida, a de copiar faixas. A [geometria desse passo](https://github.com/lcww1/turmite-lean/blob/6254776975736038c92a657c4c858a9938028877/docs/ExpandingStrips.md) está conferida em Lean.
 Na própria formiga de Langton, o primeiro começo que nunca leva à estrada foi achado por Benjamin Gundersen em dezembro de 2026, e os menores conhecidos têm nove casas pretas: veja [a página principal](../README.pt-BR.md).
 
 Procuramos uma prova anterior para LRRR ou RLRR e não achamos. Se você conhece alguma, abra uma issue, por favor, e contamos aqui.
