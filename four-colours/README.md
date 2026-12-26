@@ -18,7 +18,7 @@ what happens on an empty floor. The table on [langtonsant.es](https://www.langto
 and none came in our own runs of 100 billion steps for each.
 
 **With a single painted cell, the whole future can be settled. From 89 such starts the ant walks round and round a square that grows for ever, so it never builds a highway.**
-Each of the 89 has a proof by computer. One painted cell is as few as it gets, apart from the empty floor itself.
+Each of the 89 has a proof by computer, and all 89 are also proved in Lean 4. One painted cell is as few as it gets, apart from the empty floor itself.
 
 | rule | starts | the square |
 |---|---|---|
@@ -50,9 +50,34 @@ A cycle is one lap around the square for LRRR and two laps for RLRR. In each lap
 ```
 python prove_squares.py     proves all 89 starts, in a few seconds
 python check_squares.py     runs each start for 2 million steps and compares it with the table
+python lean/check_lean.py   checks the 89 Lean proofs, with Lean 4.20.0 (about half an hour, up to 6 GB of memory)
 ```
 
-Python 3.8 or newer, nothing to install.
+Python 3.8 or newer, nothing to install for the first two.
+
+For a single start, go to the folder [lean](lean) and run
+
+```
+lean -o FourColourAnt.olean FourColourAnt.lean
+LEAN_PATH=. lean Start01.lean
+```
+
+To trust the Lean proof you only need to read the rule, at the top of [FourColourAnt.lean](lean/FourColourAnt.lean), and two theorems in the file of the start.
+These are the ones for the first line of the table, in [Start01.lean](lean/Start01.lean):
+
+```lean
+theorem unbounded_box (M : Int) :
+    (∃ t, (pos .LRRR (start .c3 1 (-5)) t).1 ≤ -M) ∧
+    (∃ t, M ≤ (pos .LRRR (start .c3 1 (-5)) t).1) ∧
+    (∃ t, (pos .LRRR (start .c3 1 (-5)) t).2 ≤ -M) ∧
+    (∃ t, M ≤ (pos .LRRR (start .c3 1 (-5)) t).2)
+theorem never_periodic_turns (Q : Nat) (hQ : 0 < Q) :
+    ¬ ∃ T, ∀ t, T ≤ t →
+      turn .LRRR (start .c3 1 (-5)) (t + Q) = turn .LRRR (start .c3 1 (-5)) t
+```
+
+The first says that the ant goes as far as you like to the west, east, south and north. The second says that its turns never become periodic, so it never builds a highway.
+The number in the name of each file is the line of the start in squares.csv. There is no `sorry` and no `native_decide`. Lean reports the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Why it is for ever
 
@@ -73,12 +98,18 @@ Cycle n takes A + Bn steps, where B is the number of steps that the ant makes in
 
 Repeating a strip between two equal lists of crossings is an old idea from the theory of Turing machines (crossing sequences).
 
+**In Lean** the argument has another form. The cycle is written as a list of short words, and some of them are repeated once more in every new cycle.
+Taking out the new strips folds the square of one cycle onto the square of the cycle before, and all that matters is how many times the ant visits each cell, counted modulo 4.
+Folding the square in this way was Benjamin Gundersen's idea, for Langton's own ant.
+
 ## What was checked, and what we don't know
 
 - `prove_squares.py` proves all 89 starts. `check_squares.py` shares nothing with it: it runs each start the plain way, and 15,802 cycles come out exactly as in the table, both the number of steps and the size of the box.
   With a third program we put the strips in 1, 2, 5 and 12 more times, ran one cycle, and compared the whole picture. It agreed for all 89.
 - Antigravity went through the argument and the proof program, and ran four of the starts for 100 cycles each with a program of its own, before this was posted.
-- These are proofs by computer. They have not been checked in Lean.
+- The 89 are also proved in Lean, with the numbers of the table: the step from which each is regular, the steps in every cycle, and the exact box of every cycle.
+  The box in Lean leaves out the last cell, where the next cycle begins, so it is one column narrower than in the table.
+  Four sets of numbers with one mistake each are turned down ([Controls.lean](lean/Controls.lean)).
 - We tried 507 starts with one painted cell for each rule. The other 503 of LRRR and 422 of RLRR showed neither a regular square nor a highway in 20 million steps. That does not mean that none comes later.
 - We tried the same cells with the other rules of three and four colours, apart from LRLR, which is Langton's ant again. RRL, LLLR and LLRL have a well-known highway, and from every start the ant ran off a board of 8,192 by 8,192 cells, as it does on a highway.
   With RLR, LRR, LLRR and RLLR, 20 million steps showed neither a highway nor a square of this kind.
@@ -96,7 +127,7 @@ We looked for an earlier proof for LRRR or RLRR and found none. If you know of o
 
 **Author:** Henrique Balieiro, who started and directed the project, asked for new questions of the same kind, and asked for what could be proved to be published.
 
-**Use of AI,** under that direction: Antigravity (Google) saw the first of these squares, in tests with three and four colours on 26 December 2026, by 04:53 UTC.
-Claude (Anthropic) listed the starts (18:17 UTC), wrote the programs, the proof (18:55 UTC) and this text.
+**Use of AI,** under that direction: Antigravity (Google) saw the first of these squares, in tests with three and four colours on 26 December 2026, by 04:53 UTC, and wrote the Lean proof (22:05 UTC).
+Claude (Anthropic) listed the starts (18:17 UTC), wrote the programs, the first proof (18:55 UTC) and this text, split the long Lean runs into pieces, and checked the 89 Lean files (23:32 UTC).
 
 [MIT licence](../LICENSE), like the rest of this page.

@@ -18,7 +18,7 @@ o que acontece no chão vazio. A tabela do [langtonsant.es](https://www.langtons
 e nenhuma apareceu nas nossas contas de 100 bilhões de passos para cada uma.
 
 **Com uma única casa pintada, dá para saber o futuro inteiro. Em 89 desses começos a formiga dá voltas em um quadrado que cresce para sempre, e por isso nunca constrói uma estrada.**
-Cada um dos 89 tem uma prova por computador. Uma casa pintada é o mínimo possível, fora o próprio chão vazio.
+Cada um dos 89 tem uma prova por computador, e os 89 também estão provados no Lean 4. Uma casa pintada é o mínimo possível, fora o próprio chão vazio.
 
 | regra | começos | o quadrado |
 |---|---|---|
@@ -50,9 +50,34 @@ Um ciclo é uma volta no quadrado na LRRR e duas voltas na RLRR. A cada volta o 
 ```
 python prove_squares.py     prova os 89 começos, em poucos segundos
 python check_squares.py     roda cada começo por 2 milhões de passos e compara com a tabela
+python lean/check_lean.py   confere as 89 provas em Lean, com o Lean 4.20.0 (cerca de meia hora, até 6 GB de memória)
 ```
 
-Python 3.8 ou mais novo, sem instalar mais nada. Os programas estão em inglês.
+Python 3.8 ou mais novo, sem instalar mais nada para os dois primeiros. Os programas estão em inglês.
+
+Para um começo só, entre na pasta [lean](lean) e rode
+
+```
+lean -o FourColourAnt.olean FourColourAnt.lean
+LEAN_PATH=. lean Start01.lean
+```
+
+Para confiar na prova em Lean, basta ler a regra, no alto de [FourColourAnt.lean](lean/FourColourAnt.lean), e dois teoremas no arquivo do começo.
+Estes são os da primeira linha da tabela, em [Start01.lean](lean/Start01.lean):
+
+```lean
+theorem unbounded_box (M : Int) :
+    (∃ t, (pos .LRRR (start .c3 1 (-5)) t).1 ≤ -M) ∧
+    (∃ t, M ≤ (pos .LRRR (start .c3 1 (-5)) t).1) ∧
+    (∃ t, (pos .LRRR (start .c3 1 (-5)) t).2 ≤ -M) ∧
+    (∃ t, M ≤ (pos .LRRR (start .c3 1 (-5)) t).2)
+theorem never_periodic_turns (Q : Nat) (hQ : 0 < Q) :
+    ¬ ∃ T, ∀ t, T ≤ t →
+      turn .LRRR (start .c3 1 (-5)) (t + Q) = turn .LRRR (start .c3 1 (-5)) t
+```
+
+O primeiro diz que a formiga vai tão longe quanto se queira para o oeste, o leste, o sul e o norte. O segundo diz que as viradas dela nunca ficam periódicas, e por isso ela nunca constrói uma estrada.
+O número no nome de cada arquivo é a linha do começo em squares.csv. Não há `sorry` nem `native_decide`. O Lean informa os axiomas `propext`, `Classical.choice` e `Quot.sound`.
 
 ## Por que é para sempre
 
@@ -73,12 +98,18 @@ O ciclo n leva A + Bn passos, e B é o número de passos que a formiga dá dentr
 
 Repetir a faixa entre duas listas iguais de cruzamentos é uma ideia antiga da teoria das máquinas de Turing (sequências de cruzamento).
 
+**No Lean** o argumento tem outra forma. O ciclo é escrito como uma lista de palavras curtas, e algumas delas se repetem uma vez a mais a cada novo ciclo.
+Tirar as faixas novas dobra o quadrado de um ciclo sobre o quadrado do ciclo anterior, e só importa quantas vezes a formiga visita cada casa, contando módulo 4.
+Dobrar o quadrado desse jeito foi ideia de Benjamin Gundersen, para a própria formiga de Langton.
+
 ## O que foi conferido e o que não sabemos
 
 - `prove_squares.py` prova os 89 começos. `check_squares.py` não usa nada dele: roda cada começo do jeito comum, e 15.802 ciclos saem exatamente como na tabela, no número de passos e no tamanho da caixa.
   Com um terceiro programa colocamos as faixas mais 1, 2, 5 e 12 vezes, rodamos um ciclo e comparamos o desenho inteiro. Bateu nos 89.
 - Antes da publicação, a Antigravity percorreu o argumento e o programa da prova, e rodou quatro dos começos por 100 ciclos cada um com um programa próprio.
-- São provas por computador. Elas não foram conferidas no Lean.
+- Os 89 também estão provados no Lean, com os números da tabela: o passo a partir do qual cada um é regular, os passos de cada ciclo e a caixa exata de cada ciclo.
+  A caixa do Lean deixa de fora a última casa, onde começa o ciclo seguinte, e por isso tem uma coluna a menos que a da tabela.
+  Quatro conjuntos de números com um erro cada são recusados ([Controls.lean](lean/Controls.lean)).
 - Testamos 507 começos com uma casa pintada em cada regra. Os outros 503 da LRRR e 422 da RLRR não mostraram nem um quadrado regular nem uma estrada em 20 milhões de passos. Isso não quer dizer que não apareça depois.
 - Testamos as mesmas casas com as outras regras de três e quatro cores, menos a LRLR, que é a formiga de Langton de novo. RRL, LLLR e LLRL têm uma estrada bem conhecida, e em todos os começos a formiga saiu de um tabuleiro de 8.192 por 8.192 casas, como acontece em uma estrada.
   Com RLR, LRR, LLRR e RLLR, 20 milhões de passos não mostraram nem estrada nem um quadrado desse tipo.
@@ -96,7 +127,7 @@ Procuramos uma prova anterior para LRRR ou RLRR e não achamos. Se você conhece
 
 **Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto, pediu novas perguntas do mesmo tipo e pediu que fosse publicado o que desse para provar.
 
-**Uso de IA,** sob essa condução: Antigravity (Google) viu os primeiros desses quadrados, em testes com três e quatro cores, em 26 de dezembro de 2026, até as 04:53 UTC.
-Claude (Anthropic) listou os começos (18:17 UTC), escreveu os programas, a prova (18:55 UTC) e este texto. (Em Brasília são três horas a menos que em UTC.)
+**Uso de IA,** sob essa condução: Antigravity (Google) viu os primeiros desses quadrados, em testes com três e quatro cores, em 26 de dezembro de 2026, até as 04:53 UTC, e escreveu a prova em Lean (22:05 UTC).
+Claude (Anthropic) listou os começos (18:17 UTC), escreveu os programas, a primeira prova (18:55 UTC) e este texto, dividiu em pedaços as contas longas do Lean e conferiu os 89 arquivos do Lean (23:32 UTC). (Em Brasília são três horas a menos que em UTC.)
 
 [Licença MIT](../LICENSE), como o resto desta página.
