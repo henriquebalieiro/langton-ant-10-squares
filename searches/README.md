@@ -1,5 +1,7 @@
 # The two big searches, with their exact limits
 
+**English** · [Português](README.pt-BR.md)
+
 Both are searches by computer, not formal proofs. They say nothing about starts outside the limits given here.
 
 In all of them the ant starts at (0,0) facing north, x grows to the east and y to the north. "Step t" is the reading that the ant makes

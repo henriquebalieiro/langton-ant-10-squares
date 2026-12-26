@@ -1,8 +1,12 @@
 # Langton's ant: new starts with nine and ten black squares
 
+**English** · [Português](README.pt-BR.md)
+
 Henrique Balieiro, 25 and 26 December 2026
 
 **[Interactive page](https://henriquebalieiro.github.io/langton-ant-10-squares/)** — watch the ant walk live, inspect all 19 starts, and try your own. In English and Portuguese.
+
+**[Paper on Hexagon: 2612.08547](https://hexagonmath.org/2612.08547)** — the proof, the timeline and the limits of the searches. Also [in Portuguese (PDF)](https://henriquebalieiro.github.io/langton-ant-10-squares/artigo_pt.pdf).
 
 Langton's ant turns right on a white square and left on a black one, flips the square and moves one step.
 From an empty board it ends up building the "highway", the same 104 turns repeated forever.
@@ -238,6 +242,11 @@ Also asked for the times of the discoveries to be recorded exactly, and approved
 Antigravity (Google) wrote and ran the search with four squares, checked the starts with programs of its own and designed the interactive page.
 
 The proofs are checked by programs (Python and Lean).
+
+To cite the paper:
+
+> Henrique Balieiro. *Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway.* Hexagon 2612.08547, 26 December 2026.
+> https://hexagonmath.org/2612.08547
 
 To cite this page:
 

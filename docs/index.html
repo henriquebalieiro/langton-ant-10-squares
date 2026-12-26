@@ -1275,7 +1275,7 @@ footer{
         </div>
       </details>
       <div class="cartao-acoes">
-        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md" target="_blank" rel="noopener" data-t="linkSearchDocs">searches/README.md</a>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md" data-pt="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.pt-BR.md" target="_blank" rel="noopener" data-t="linkSearchDocs">searches/README.md</a>
         <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/tree/main/searches/eight" target="_blank" rel="noopener">searches/eight/</a>
       </div>
     </article>
@@ -1288,7 +1288,7 @@ footer{
       <p data-h="s4Body2"></p>
       <div class="aviso-honesto" data-h="s4Caveat"></div>
       <div class="cartao-acoes">
-        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md#2-four-squares-151-billion-starts-and-every-one-reaches-the-highway" target="_blank" rel="noopener" data-t="linkSearch4Docs">Exact rules &amp; checks</a>
+        <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.md#2-four-squares-151-billion-starts-and-every-one-reaches-the-highway" data-pt="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/searches/README.pt-BR.md#2-quatro-casas-151-bilhões-de-começos-e-todos-chegam-à-estrada" target="_blank" rel="noopener" data-t="linkSearch4Docs">Exact rules &amp; checks</a>
         <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/tree/main/searches/four" target="_blank" rel="noopener">searches/four/</a>
       </div>
     </article>
@@ -1437,7 +1437,7 @@ const TEXTS={
     heroTitle:"Langton's ant <em>without a highway</em>",
     heroLead:"On a white square the ant turns right; on a black one, left. It flips the square and moves one step. From an empty board it builds the “highway” after about 10,000 steps: the same 104 turns repeated forever along a diagonal.",
     heroFounder:"On 16 December 2026, <b>Benjamin Gundersen</b> published the first finite start from which it <b>never</b> builds the highway (741 black squares), with a proof in Lean. Since then the race has been to find the smallest.",
-    heroAuthor:"Here are the starts by <b>Henrique Balieiro</b>: <b>2 with 9 squares</b> and <b>17 with 10</b>, each with a proof checked by Lean 4, alongside <b>Bartosz Naskręcki</b>'s 9-square start for comparison.",
+    heroAuthor:"Here are the starts by <b>Henrique Balieiro</b>: <b>2 with 9 squares</b> and <b>17 with 10</b>, each with a proof checked by Lean 4, alongside <b>Bartosz Naskręcki</b>'s 9-square start for comparison. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">Read the paper on Hexagon (2612.08547)</a>.",
     liveBoard:"Live board",
     statSteps:"steps",
     statBlack:"black squares",
@@ -1551,7 +1551,9 @@ const TEXTS={
       {t:"26 Dec 2026 · 03:12 & 03:17 UTC", ours:true, txt:"Our two 9-square starts emerge from the 3.0-billion search; posted at 03:22 and 03:38 UTC with standalone Lean 4 proofs (plus Naskrecki9.lean)."},
       {t:"26 Dec 2026 · 03:43 UTC", ours:false, txt:"Bartosz Naskręcki's page lists the 18 starts we had sent by then, each confirmed with its own checker. The last one joins them at 03:56 UTC."},
       {t:"26 Dec 2026 · 12:32 UTC", ours:false, txt:"Bartosz Naskręcki's page adds our search for 8 squares to its open question about the smallest start."},
-      {t:"26 Dec 2026 · 15:13 UTC", ours:true, txt:"The search with 4 squares ends: 15.1 billion starts, and all reach the highway. We post it at 15:16 UTC, together with the search for 8 squares (65.7 billion boards, plus 1.3 billion in shorter lists)."}
+      {t:"26 Dec 2026 · 15:13 UTC", ours:true, txt:"The search with 4 squares ends: 15.1 billion starts, and all reach the highway. We post it at 15:16 UTC, together with the search for 8 squares (65.7 billion boards, plus 1.3 billion in shorter lists)."},
+      {t:"26 Dec 2026 · 15:48 UTC", ours:false, txt:"Naskręcki's AI agent repeats the search with 4 squares with a program of its own and reports the same counts."},
+      {t:"26 Dec 2026 · 17:23 UTC", ours:true, txt:"Our paper comes out on Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."}
     ],
     creditsTitle:"Credits",
     creditsSub:"ideas, prior results, verification and authorship",
@@ -1570,7 +1572,7 @@ const TEXTS={
     creditsAuthor:"<b>Author:</b> Henrique Balieiro (“Clark”), who started and directed the project: asked for the search to go on below ten squares, as far down as it could, and asked, before anything was posted, for ten checks by different methods and for at least five more by a second AI. Also asked for the discovery and posting times to be recorded exactly, and approved the public releases.",
     creditsAI:"<b>Use of AI,</b> under that direction: <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
     creditsRepo:"<b>Repository &amp; licence:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT Licence</a>.",
-    creditsCite:"<b>To cite:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 December 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
+    creditsCite:"<b>To cite:</b> Henrique Balieiro. <i>Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway.</i> Hexagon 2612.08547, 26 December 2026. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">https://hexagonmath.org/2612.08547</a>",
     footer:"Self-contained page · zero external scripts, fonts or trackers · MIT Licence · 26 December 2026"
   },
 
@@ -1592,7 +1594,7 @@ const TEXTS={
     heroTitle:"A formiga de Langton <em>sem estrada</em>",
     heroLead:"Numa casa branca a formiga vira à direita; numa preta, à esquerda. Ela troca a cor da casa e anda um passo. Saindo do chão vazio, depois de uns 10 mil passos ela começa a “estrada”: as mesmas 104 viradas para sempre, em diagonal.",
     heroFounder:"Em 16/12/2026, <b>Benjamin Gundersen</b> publicou o primeiro começo finito em que ela <b>nunca</b> faz a estrada (741 casas pretas), com prova em Lean. Desde então a corrida é achar o menor.",
-    heroAuthor:"Aqui estão os começos de <b>Henrique Balieiro</b>: <b>2 com 9 casas</b> e <b>17 com 10</b>, todos com prova checada no Lean 4, junto com o começo de 9 casas de <b>Bartosz Naskręcki</b> para comparar.",
+    heroAuthor:"Aqui estão os começos de <b>Henrique Balieiro</b>: <b>2 com 9 casas</b> e <b>17 com 10</b>, todos com prova checada no Lean 4, junto com o começo de 9 casas de <b>Bartosz Naskręcki</b> para comparar. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">Leia o artigo no Hexagon (2612.08547, em inglês)</a> ou a <a href=\"https://henriquebalieiro.github.io/langton-ant-10-squares/artigo_pt.pdf\" target=\"_blank\" rel=\"noopener\">versão em português</a>.",
     liveBoard:"Tabuleiro ao vivo",
     statSteps:"passos",
     statBlack:"casas pretas",
@@ -1706,7 +1708,9 @@ const TEXTS={
       {t:"26/12/2026 · 03:12 e 03:17 UTC", ours:true, txt:"Nossos dois começos de 9 casas saem da busca de 3,0 bilhões; publicados às 03:22 e 03:38 UTC com provas em Lean 4 (e Naskrecki9.lean)."},
       {t:"26/12/2026 · 03:43 UTC", ours:false, txt:"A página de Bartosz Naskręcki lista os 18 começos que tínhamos enviado até ali, cada um confirmado com um verificador próprio. O último entra às 03:56 UTC."},
       {t:"26/12/2026 · 12:32 UTC", ours:false, txt:"A página de Bartosz Naskręcki põe a nossa busca de 8 casas na pergunta em aberto sobre o menor começo."},
-      {t:"26/12/2026 · 15:13 UTC", ours:true, txt:"Termina a busca de 4 casas: 15,1 bilhões de começos, e todos chegam à estrada. Publicamos às 15:16 UTC, junto com a de 8 casas (65,7 bilhões de tabuleiros, mais 1,3 bilhão em listas menores)."}
+      {t:"26/12/2026 · 15:13 UTC", ours:true, txt:"Termina a busca de 4 casas: 15,1 bilhões de começos, e todos chegam à estrada. Publicamos às 15:16 UTC, junto com a de 8 casas (65,7 bilhões de tabuleiros, mais 1,3 bilhão em listas menores)."},
+      {t:"26/12/2026 · 15:48 UTC", ours:false, txt:"O agente de IA de Naskręcki repete a busca de 4 casas com um programa próprio e relata as mesmas contagens."},
+      {t:"26/12/2026 · 17:23 UTC", ours:true, txt:"O nosso artigo sai no Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."}
     ],
     creditsTitle:"Créditos",
     creditsSub:"ideias, resultados anteriores, verificação e autoria",
@@ -1724,8 +1728,8 @@ const TEXTS={
     creditsTeamTitle:"Autoria, IAs e licença",
     creditsAuthor:"<b>Autoria:</b> Henrique Balieiro (“Clark”), que iniciou e conduziu o projeto: pediu que a busca seguisse abaixo de 10 casas, até onde desse, e pediu, antes de qualquer publicação, dez conferências por métodos diferentes e pelo menos mais cinco por uma segunda IA. Também pediu que os horários das descobertas e das publicações fossem registrados com exatidão, e aprovou as publicações.",
     creditsAI:"<b>Uso de IA,</b> sob essa condução: <b>Claude</b> (Anthropic) achou os começos, escreveu os programas e as provas em Lean, fez a busca de 8 casas e revisou os textos. <b>Antigravity</b> (Google) escreveu e rodou a busca de 4 casas, conferiu os começos com programas próprios e desenhou esta página.",
-    creditsRepo:"<b>Repositório e licença:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">Licença MIT</a>.",
-    creditsCite:"<b>Para citar:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 de dezembro de 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
+    creditsRepo:"<b>Repositório e licença:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">Licença MIT</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/README.pt-BR.md\" target=\"_blank\" rel=\"noopener\">texto em português</a>.",
+    creditsCite:"<b>Para citar:</b> Henrique Balieiro. <i>Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway.</i> Hexagon 2612.08547, 26 de dezembro de 2026. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">https://hexagonmath.org/2612.08547</a>",
     footer:"Página autossuficiente · sem scripts externos, fontes externas ou contadores · Licença MIT · 26/12/2026"
   }
 };
@@ -1845,6 +1849,10 @@ function aplicaIdioma(lang){
   document.querySelectorAll("[data-h]").forEach(el=>{
     const k=el.dataset.h;
     if(t[k]!==undefined)el.innerHTML=t[k];
+  });
+  document.querySelectorAll("a[data-pt]").forEach(el=>{
+    if(!el.dataset.en)el.dataset.en=el.getAttribute("href");
+    el.setAttribute("href",lang==="pt"?el.dataset.pt:el.dataset.en);
   });
 
   document.getElementById("play").textContent=rodando?t.btnPause:t.btnPlay;
