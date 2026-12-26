@@ -50,7 +50,7 @@ A cycle is one lap around the square for LRRR and two laps for RLRR. In each lap
 ```
 python prove_squares.py     proves all 89 starts, in a few seconds
 python check_squares.py     runs each start for 2 million steps and compares it with the table
-python lean/check_lean.py   checks the 89 Lean proofs, with Lean 4.20.0 (about half an hour, up to 6 GB of memory)
+python lean/check_lean.py   checks the 89 Lean proofs, with Lean 4.20.0 (about half an hour, two files at a time, up to 6 GB of memory each)
 ```
 
 Python 3.8 or newer, nothing to install for the first two.

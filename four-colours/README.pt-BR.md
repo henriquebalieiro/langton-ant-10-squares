@@ -50,7 +50,7 @@ Um ciclo é uma volta no quadrado na LRRR e duas voltas na RLRR. A cada volta o 
 ```
 python prove_squares.py     prova os 89 começos, em poucos segundos
 python check_squares.py     roda cada começo por 2 milhões de passos e compara com a tabela
-python lean/check_lean.py   confere as 89 provas em Lean, com o Lean 4.20.0 (cerca de meia hora, até 6 GB de memória)
+python lean/check_lean.py   confere as 89 provas em Lean, com o Lean 4.20.0 (cerca de meia hora, dois arquivos por vez, até 6 GB de memória cada)
 ```
 
 Python 3.8 ou mais novo, sem instalar mais nada para os dois primeiros. Os programas estão em inglês.
