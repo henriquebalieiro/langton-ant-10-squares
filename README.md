@@ -1,3 +1,21 @@
+# Langton's ant: a start with nine black squares
+
+Henrique Balieiro, 26 December 2026
+
+From these nine black squares, Langton's ant never builds the highway:
+
+    (-2,1) (3,4) (4,4) (5,5) (4,7) (7,11) (6,11) (5,8) (2,7)
+
+Found on 26 December 2026 at 03:12 UTC and posted here at 03:22 UTC. The proof is checked by Lean 4 ([`lean/Nine.lean`](lean/Nine.lean)) and by `prove.py`:
+
+    python3 prove.py "-2,1 3,4 4,4 5,5 4,7 7,11 6,11 5,8 2,7"
+
+This is not a record. Bartosz Naskręcki published a start with nine black squares before us, on 26 December 2026 at 02:27 UTC ([public list](https://nasqret.github.io/langton/), read at 03:22 UTC).
+Our search used that start: we kept its first five squares, (-2,1) (3,4) (4,4) (5,5) (4,7), and tried ways to add the others. Seven of the nine squares are the same as there.
+The seventeen starts with ten black squares that we posted earlier are below.
+
+---
+
 # Langton's ant: seventeen more starts with ten black squares
 
 Henrique Balieiro, 25 December 2026
