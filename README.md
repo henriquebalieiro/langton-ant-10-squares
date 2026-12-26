@@ -2,6 +2,8 @@
 
 Henrique Balieiro, 25 and 26 December 2026
 
+**[Interactive page](https://henriquebalieiro.github.io/langton-ant-10-squares/)** — watch the ant walk live, inspect all 19 starts, and try your own.
+
 Langton's ant turns right on a white square and left on a black one, flips the square and moves one step.
 From an empty board it ends up building the "highway", the same 104 turns repeated forever.
 In December 2026 Benjamin Gundersen found the first finite start from which it never does.
