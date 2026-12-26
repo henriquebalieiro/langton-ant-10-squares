@@ -2,7 +2,7 @@
 
 Henrique Balieiro, 25 and 26 December 2026
 
-**[Interactive page](https://henriquebalieiro.github.io/langton-ant-10-squares/)** — watch the ant walk live, inspect all 19 starts, and try your own.
+**[Interactive page](https://henriquebalieiro.github.io/langton-ant-10-squares/)** — watch the ant walk live, inspect all 19 starts, and try your own. In English and Portuguese.
 
 Langton's ant turns right on a white square and left on a black one, flips the square and moves one step.
 From an empty board it ends up building the "highway", the same 104 turns repeated forever.
@@ -230,11 +230,13 @@ The list of starts and the history are on [Naskręcki's page](https://nasqret.gi
 
 ## Author and use of AI
 
-Author: Henrique Balieiro ("Clark").
+**Author:** Henrique Balieiro ("Clark"), who started and directed the project: asked for the search to go on below ten squares,
+as far down as it could, and asked, before anything was posted, for ten checks by different methods and at least five more by a second AI.
+Also asked for the times of the discoveries to be recorded exactly, and approved what was published.
 
-The AI Clau (Claude, made by Anthropic) played the main role: it found the starts and wrote the programs, the proofs and this text.
-The AI Antigravity (made by Google) wrote and ran the search with four squares, and checked the starts on its own.
-Henrique Balieiro started and steered the work and asked, before anything was posted, for ten checks by different methods and at least five more by the second AI.
+**Use of AI,** under that direction: Claude (Anthropic) found the starts, wrote the programs, the proofs and this text, and ran the search with eight squares.
+Antigravity (Google) wrote and ran the search with four squares, checked the starts with programs of its own and designed the interactive page.
+
 The proofs are checked by programs (Python and Lean).
 
 To cite this page:

@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Nineteen starts with nine or ten black squares from which Langton's ant never builds the highway, each proved in Lean 4. Watch them run, or try your own.">
+<link rel="canonical" href="https://henriquebalieiro.github.io/langton-ant-10-squares/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2012%2012%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%20%3Crect%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222.5%22%20fill%3D%22%234b2378%22/%3E%20%3Cpath%20fill%3D%22%23eed0df%22%20d%3D%22M2%202h2v2H2zM8%202h2v2H8zM5%205h2v2H5zM2%208h2v2H2zM8%208h2v2H8z%22/%3E%20%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%221.15%22%20fill%3D%22%23f4ab5e%22/%3E%20%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Langton's ant without a highway">
+<meta property="og:description" content="Nineteen starts with nine or ten black squares from which Langton's ant never builds the highway, each proved in Lean 4. Watch them run, or try your own.">
+<meta property="og:url" content="https://henriquebalieiro.github.io/langton-ant-10-squares/">
+<meta property="og:image" content="https://henriquebalieiro.github.io/langton-ant-10-squares/capa.png">
+<meta property="og:image:alt" content="Langton's ant without a highway — 19 starts proved in Lean 4 by Henrique Balieiro">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Langton's ant without a highway — Henrique Balieiro</title>
 <meta name="theme-color" content="#0e0d11">
 <style>
@@ -68,26 +79,6 @@ a:hover{color:var(--casa);text-decoration-color:var(--casa)}
 }
 .skip-link:focus{left:12px}
 
-/* Faixa privada (remover ao publicar) */
-.aviso{
-  background:linear-gradient(90deg,var(--vinho-escuro),var(--vinho) 50%,var(--vinho-escuro));
-  border-bottom:1px solid rgba(238,208,223,.18);
-  color:#fff;
-  text-align:center;
-  font-size:13.5px;
-  letter-spacing:.2px;
-  padding:8px 14px;
-}
-.aviso strong{
-  display:inline-block;
-  margin-right:6px;
-  padding:2px 8px;
-  border-radius:999px;
-  background:rgba(14,13,17,.38);
-  letter-spacing:.9px;
-  font-size:11.5px;
-  vertical-align:1px;
-}
 
 /* Topo */
 header{
@@ -1576,8 +1567,8 @@ const TEXTS={
       "<b>Kenichi Osaki</b> — exhaustive small-box searches up to 6 in 13 × 13, 7 in 11 × 11, and 9 in 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
     ],
     creditsTeamTitle:"Author, AI tools & licence",
-    creditsAuthor:"<b>Author:</b> Henrique Balieiro (“Clark”), who started and steered the project; asked, before anything was posted, for ten checks by different methods and for at least five more by a second AI; asked for the discovery and posting times to be recorded exactly; and approved the public releases.",
-    creditsAI:"<b>AI contributions:</b> <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
+    creditsAuthor:"<b>Author:</b> Henrique Balieiro (“Clark”), who started and directed the project: asked for the search to go on below ten squares, as far down as it could, and asked, before anything was posted, for ten checks by different methods and for at least five more by a second AI. Also asked for the discovery and posting times to be recorded exactly, and approved the public releases.",
+    creditsAI:"<b>Use of AI,</b> under that direction: <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
     creditsRepo:"<b>Repository &amp; licence:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT Licence</a>.",
     creditsCite:"<b>To cite:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 December 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
     footer:"Self-contained page · zero external scripts, fonts or trackers · MIT Licence · 26 December 2026"
@@ -1731,8 +1722,8 @@ const TEXTS={
       "<b>Kenichi Osaki</b> — buscas completas em caixas pequenas: até 6 em 13 × 13, 7 em 11 × 11 e 9 em 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
     ],
     creditsTeamTitle:"Autoria, IAs e licença",
-    creditsAuthor:"<b>Autoria:</b> Henrique Balieiro (“Clark”), que iniciou e conduziu o projeto; pediu, antes de qualquer publicação, dez conferências por métodos diferentes e pelo menos mais cinco por uma segunda IA; pediu que os horários das descobertas e das publicações fossem registrados com exatidão; e aprovou as publicações.",
-    creditsAI:"<b>Uso de IA:</b> <b>Claude</b> (Anthropic) achou os começos, escreveu os programas e as provas em Lean, fez a busca de 8 casas e revisou os textos. <b>Antigravity</b> (Google) escreveu e rodou a busca de 4 casas, conferiu os começos com programas próprios e desenhou esta página.",
+    creditsAuthor:"<b>Autoria:</b> Henrique Balieiro (“Clark”), que iniciou e conduziu o projeto: pediu que a busca seguisse abaixo de 10 casas, até onde desse, e pediu, antes de qualquer publicação, dez conferências por métodos diferentes e pelo menos mais cinco por uma segunda IA. Também pediu que os horários das descobertas e das publicações fossem registrados com exatidão, e aprovou as publicações.",
+    creditsAI:"<b>Uso de IA,</b> sob essa condução: <b>Claude</b> (Anthropic) achou os começos, escreveu os programas e as provas em Lean, fez a busca de 8 casas e revisou os textos. <b>Antigravity</b> (Google) escreveu e rodou a busca de 4 casas, conferiu os começos com programas próprios e desenhou esta página.",
     creditsRepo:"<b>Repositório e licença:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">Licença MIT</a>.",
     creditsCite:"<b>Para citar:</b> Henrique Balieiro. <i>Langton's ant: new starts with nine and ten black squares.</i> 26 de dezembro de 2026. https://github.com/henriquebalieiro/langton-ant-10-squares",
     footer:"Página autossuficiente · sem scripts externos, fontes externas ou contadores · Licença MIT · 26/12/2026"
@@ -2152,7 +2143,8 @@ if(reducedMotion&&reducedMotion.addEventListener){
 
 if(typeof window!=="undefined"&&!window.__TESTE__){
   constroiGaleria();
-  aplicaIdioma("en");
+  const pede=new URLSearchParams(location.search).get("lang"), nav=(navigator.language||"en").toLowerCase().slice(0,2);
+  aplicaIdioma(pede==="pt"||pede==="en"?pede:nav==="pt"?"pt":"en");
   escolhe(NOVE[0][0],lerCasas(NOVE[0][1]),botoes[0],300000,"ours");
   sincronizaDoTexto();
 }
