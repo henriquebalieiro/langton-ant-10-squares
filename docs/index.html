@@ -563,6 +563,9 @@ h3{font:700 19px/1.3 var(--serif);margin:0 0 8px;color:var(--casa)}
 .cartao p b,.cartao li b{color:var(--texto)}
 .cartao ul{margin:10px 0 0;padding-left:18px;color:var(--suave);font-size:15px}
 .cartao li{margin-bottom:5px}
+.cores4 figure{margin:0 0 14px}
+.cores4 img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--borda)}
+.cores4 figcaption{margin-top:8px;text-align:center;color:var(--apagado);font-size:14px}
 .cartao-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .cartao-acoes button,.cartao-acoes a.chip-link{
   background:var(--bg-soft);
@@ -1049,6 +1052,7 @@ footer{
       <a href="#teste" data-t="navTry">Try it</a>
       <a href="#prova" data-t="navProofs">Proofs</a>
       <a href="#buscas" data-t="navSearches">Searches</a>
+      <a href="#cores" data-t="navColours">4 colours</a>
       <a href="#tempo" data-t="navTimeline">Timeline</a>
       <a href="#creditos" data-t="navCredits">Credits</a>
     </nav>
@@ -1300,6 +1304,23 @@ footer{
   </div>
 </section>
 
+<section id="cores" class="secao">
+  <div class="secao-cab">
+    <h2><span data-t="colTitle">Four colours</span><small data-t="colSub"></small></h2>
+  </div>
+  <article class="cartao vinho cores4">
+    <figure>
+      <img id="imgCores" src="four_colours.png" width="1950" height="1046" loading="lazy" alt="">
+      <figcaption data-t="colCaption"></figcaption>
+    </figure>
+    <p data-h="colBody1"></p>
+    <p data-h="colBody2"></p>
+    <div class="cartao-acoes">
+      <a class="chip-link" href="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/four-colours/README.md" data-pt="https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/four-colours/README.pt-BR.md" target="_blank" rel="noopener" data-t="linkCol">Proof, programs and all 89 starts</a>
+    </div>
+  </article>
+</section>
+
 <section id="tempo" class="secao">
   <div class="secao-cab">
     <h2><span data-t="timelineTitle">Timeline</span><small data-t="timelineSub">All times in UTC</small></h2>
@@ -1539,6 +1560,14 @@ const TEXTS={
     linkSearch4Docs:"Exact rules & checks",
     s910Label:"9 & 10 squares",
     s910Text:"<b>9 squares:</b> we kept the first 5 squares of Naskręcki's start and added 4 more within the same limits: <b>3.0 billion</b> boards. They gave that start, our two and nothing else. On 25 December, more than 6 billion boards from older beginnings had given none. <b>10 squares:</b> for starts 1–15 we kept the walks that looked like a spiral for longest and tried every next square. Starts 16 and 17 came from completing known beginnings in every way, within fixed limits: <b>437 million</b> boards gave start 16 and <b>10.2 billion</b> gave start 17. Another <b>15.3 billion</b> gave nothing new.",
+    navColours:"4 colours",
+    colTitle:"Four colours",
+    colSub:"one painted cell is enough",
+    colAlt:"Two squares drawn by the ant: a full one by rule LRRR and a hollow one by rule RLRR, both with lines from the centre to the corners",
+    colCaption:"LRRR after 60,000 steps, RLRR after 120,000. The orange cell is the ant.",
+    colBody1:"The ant also comes with four colours. A rule word says how it turns, <b>L</b> or <b>R</b>, on each of them, and every cell it leaves takes the next colour. For the words <b>LRRR</b> and <b>RLRR</b> we know of nobody who can say what happens on an empty floor. We saw no highway in 100 billion steps.",
+    colBody2:"<b>Paint a single cell, and for 89 starts the whole future is settled:</b> the ant walks for ever around a square that keeps growing, so the highway never comes. LRRR draws full squares (4 starts), RLRR hollow ones (85). A Python program proves each of them, and a second one, written separately, agrees with its numbers. These proofs have not been checked in Lean.",
+    linkCol:"Proof, programs and all 89 starts",
     timelineTitle:"Timeline",
     timelineSub:"All times in UTC",
     timeline:[
@@ -1553,7 +1582,8 @@ const TEXTS={
       {t:"26 Dec 2026 · 12:32 UTC", ours:false, txt:"Bartosz Naskręcki's page adds our search for 8 squares to its open question about the smallest start."},
       {t:"26 Dec 2026 · 15:13 UTC", ours:true, txt:"The search with 4 squares ends: 15.1 billion starts, and all reach the highway. We post it at 15:16 UTC, together with the search for 8 squares (65.7 billion boards, plus 1.3 billion in shorter lists)."},
       {t:"26 Dec 2026 · 15:48 UTC", ours:false, txt:"Naskręcki's AI agent repeats the search with 4 squares with a program of its own and reports the same counts."},
-      {t:"26 Dec 2026 · 17:23 UTC", ours:true, txt:"Our paper comes out on Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."}
+      {t:"26 Dec 2026 · 17:23 UTC", ours:true, txt:"Our paper comes out on Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."},
+      {t:"26 Dec 2026 · 20:57 UTC", ours:true, txt:"We post the ants with four colours: 89 starts with one painted cell from which the highway never comes, each with a proof."}
     ],
     creditsTitle:"Credits",
     creditsSub:"ideas, prior results, verification and authorship",
@@ -1696,6 +1726,14 @@ const TEXTS={
     linkSearch4Docs:"Regras exatas e testes",
     s910Label:"9 e 10 casas",
     s910Text:"<b>9 casas:</b> mantivemos as 5 primeiras casas do começo de Naskręcki e somamos mais 4, dentro dos mesmos limites: <b>3,0 bilhões</b> de tabuleiros. Apareceram aquele começo, os nossos dois e nada mais. Em 25/12, mais de 6 bilhões de tabuleiros com inícios antigos não tinham dado nenhum. <b>10 casas:</b> nos começos 1 a 15, guardamos as caminhadas que pareciam espiral por mais tempo e testamos cada próxima casa. Os começos 16 e 17 vieram de completar de todas as formas inícios já conhecidos, dentro de limites fixos: <b>437 milhões</b> de tabuleiros deram o 16 e <b>10,2 bilhões</b> deram o 17. Outros <b>15,3 bilhões</b> não deram nada novo.",
+    navColours:"4 cores",
+    colTitle:"Quatro cores",
+    colSub:"basta uma casa pintada",
+    colAlt:"Dois quadrados desenhados pela formiga: um cheio, da regra LRRR, e um oco, da regra RLRR, os dois com linhas do centro até os cantos",
+    colCaption:"LRRR depois de 60.000 passos, RLRR depois de 120.000. A casa laranja é a formiga.",
+    colBody1:"A formiga também existe com quatro cores. Uma palavra diz para que lado ela vira em cada cor, <b>L</b> (esquerda) ou <b>R</b> (direita), e cada casa que ela deixa passa para a cor seguinte. Para as palavras <b>LRRR</b> e <b>RLRR</b>, não conhecemos ninguém que saiba dizer o que acontece no chão vazio. Não vimos estrada em 100 bilhões de passos.",
+    colBody2:"<b>Com uma única casa pintada, em 89 começos o futuro inteiro fica decidido:</b> a formiga dá voltas para sempre em um quadrado que não para de crescer, e por isso a estrada nunca vem. A LRRR desenha quadrados cheios (4 começos) e a RLRR, ocos (85). Um programa em Python prova cada um, e um segundo, escrito à parte, bate com os números dele. Estas provas não foram conferidas no Lean.",
+    linkCol:"Prova, programas e os 89 começos",
     timelineTitle:"Linha do tempo",
     timelineSub:"Todos os horários em UTC",
     timeline:[
@@ -1710,7 +1748,8 @@ const TEXTS={
       {t:"26/12/2026 · 12:32 UTC", ours:false, txt:"A página de Bartosz Naskręcki põe a nossa busca de 8 casas na pergunta em aberto sobre o menor começo."},
       {t:"26/12/2026 · 15:13 UTC", ours:true, txt:"Termina a busca de 4 casas: 15,1 bilhões de começos, e todos chegam à estrada. Publicamos às 15:16 UTC, junto com a de 8 casas (65,7 bilhões de tabuleiros, mais 1,3 bilhão em listas menores)."},
       {t:"26/12/2026 · 15:48 UTC", ours:false, txt:"O agente de IA de Naskręcki repete a busca de 4 casas com um programa próprio e relata as mesmas contagens."},
-      {t:"26/12/2026 · 17:23 UTC", ours:true, txt:"O nosso artigo sai no Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."}
+      {t:"26/12/2026 · 17:23 UTC", ours:true, txt:"O nosso artigo sai no Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."},
+      {t:"26/12/2026 · 20:57 UTC", ours:true, txt:"Publicamos as formigas de quatro cores: 89 começos com uma casa pintada em que a estrada nunca vem, cada um com uma prova."}
     ],
     creditsTitle:"Créditos",
     creditsSub:"ideias, resultados anteriores, verificação e autoria",
@@ -1856,6 +1895,7 @@ function aplicaIdioma(lang){
   });
 
   document.getElementById("play").textContent=rodando?t.btnPause:t.btnPlay;
+  document.getElementById("imgCores").alt=t.colAlt;
   document.getElementById("legendaNota").textContent=prefereMenosMov()?t.legendReduced:t.legendNote;
 
   grpNoveEl.textContent=t.groupNine;

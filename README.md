@@ -15,6 +15,8 @@ In December 2026 Benjamin Gundersen found the first finite start from which it n
 This page has two starts with 9 black squares and seventeen with 10. From none of them does the ant ever build the highway.
 Each has a proof checked by Lean 4.
 
+**New: [four colours](four-colours/README.md).** For two ants with four colours, a single painted cell is enough: they draw a square that grows for ever.
+
 **Nine squares.** Our two starts came up on 26 December 2026, at 03:12 and 03:17 UTC. [The first start with 9 squares](https://nasqret.github.io/langton/#9),
 by Bartosz Naskręcki, had been published at 02:27 UTC that day, and ours grew out of it: we kept its first five squares, in the order in which the ant reaches them,
 and searched for four others to add.

@@ -15,6 +15,8 @@ Em dezembro de 2026, Benjamin Gundersen encontrou o primeiro começo finito em q
 Esta página traz dois começos com 9 casas pretas e dezessete com 10. Em nenhum deles a formiga chega a construir a estrada.
 Cada um tem uma prova conferida pelo Lean 4.
 
+**Novo: [quatro cores](four-colours/README.pt-BR.md).** Para duas formigas de quatro cores, basta uma única casa pintada: elas desenham um quadrado que cresce para sempre.
+
 **Nove casas.** Os nossos dois começos apareceram em 26 de dezembro de 2026, às 03:12 e às 03:17 UTC. [O primeiro começo com 9 casas](https://nasqret.github.io/langton/#9),
 de Bartosz Naskręcki, tinha sido publicado às 02:27 UTC daquele dia, e os nossos nasceram dele: mantivemos as cinco primeiras casas, na ordem em que a formiga chega a elas,
 e procuramos outras quatro para acrescentar.
