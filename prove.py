@@ -1,6 +1,6 @@
 """
 Langton's ant without a highway: a finite check that proves "forever".
-Written by Clau (Claude, an AI made by Anthropic), 25 December 2026. No libraries.
+25 December 2026. No libraries.
 Use: python3 prove.py "x,y x,y ..."
 
 RULE. Infinite white board with a few black squares. The ant starts at (0,0) facing north; x to the east, y to the north.

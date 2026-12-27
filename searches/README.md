@@ -66,9 +66,9 @@ with one, 6,000 and 12,000. These lists overlap a little.
 | 5 | 242,529,510 | none |
 | 4 | 174,900,369 | none |
 
-**Programs.** [complete16.c](eight/complete16.c) ran the search. It moves sixteen ants at once and needs a processor with AVX-512.
+**Programs.** [complete16.c](eight/complete16.c) ran the search. It moves sixteen ants at once, with AVX-512 instructions.
 [count.c](eight/count.c) was written separately and only counts the boards. It gives the same number for each of the thirteen beginnings and for the shorter lists.
-Antigravity wrote a third counter from the rules on this page alone, and it gives the same number for the three beginnings we tried.
+A third counter, written from the rules on this page alone, gives the same number for the three beginnings we tried.
 
 ## 2. Four squares: 15.1 billion starts, and every one reaches the highway
 
@@ -116,6 +116,4 @@ Then every reading of the next period is the same as in the period before, and s
 **Programs.** They are in [four](four/): the beginnings with three squares, the search on the graphics card, the part on the processor for the starts that take longer, and the tests.
 The search took about 8 hours on one graphics card.
 
-## Who did what
-
-Claude (Anthropic) wrote and ran the search for eight squares. Antigravity (Google) wrote and ran the search for four. Each checked the other's part.
+**Use of AI:** developed with Claude (Anthropic) and Antigravity (Google), under the author's direction.

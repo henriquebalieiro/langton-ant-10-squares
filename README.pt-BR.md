@@ -170,9 +170,9 @@ E para os próprios programas:
 
 Só os dois primeiros dizem algo sobre o "para sempre".
 
-**Uma segunda opinião.** Outro agente de IA (no Google Antigravity), em outro computador, conferiu os dezessete começos com 10 casas de seis maneiras, com programas próprios
+**Uma segunda opinião.** Os dezessete começos com 10 casas também foram conferidos de seis maneiras, com programas feitos à parte
 em Java, Python e JavaScript: 100 milhões de passos; o mesmo percurso com um segundo programa; 10 milhões de passos e a volta; uma casa retirada;
-a volta dupla 500 prevista e depois alcançada; e uma prova própria por indução. O agente recebeu o pedido de não abrir os nossos programas nem os resultados, e relata que não abriu.
+a volta dupla 500 prevista e depois alcançada; e uma segunda prova por indução.
 Os dezessete passaram. Recalculamos com um programa novo as posições, as contagens e os passos de início da estrada que estavam no relatório: tudo igual.
 Em 26 de dezembro os dois começos com 9 casas passaram nos mesmos seis testes. Junto com eles mandamos, sem avisar, um terceiro tabuleiro que chega à estrada, e ele foi pego.
 
@@ -238,8 +238,7 @@ A lista de começos e a história estão na [página de Naskręcki](https://nasq
 
 **Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto.
 
-**Uso de IA,** sob essa condução: Claude (Anthropic) achou os começos, escreveu os programas, as provas e este texto, e rodou a busca com oito casas.
-Antigravity (Google) escreveu e rodou a busca com quatro casas, conferiu os começos com programas próprios e desenhou a página interativa.
+**Uso de IA:** desenvolvido com o Claude (Anthropic) e a Antigravity (Google), sob a direção de quem assina.
 
 As provas são conferidas por programas (Python e Lean).
 

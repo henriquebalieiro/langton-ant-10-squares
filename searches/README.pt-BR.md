@@ -66,9 +66,9 @@ com uma, 6.000 e 12.000. Essas listas se sobrepõem um pouco.
 | 5 | 242.529.510 | nenhum |
 | 4 | 174.900.369 | nenhum |
 
-**Programas.** O [complete16.c](eight/complete16.c) fez a busca. Ele move dezesseis formigas ao mesmo tempo e precisa de um processador com AVX-512.
+**Programas.** O [complete16.c](eight/complete16.c) fez a busca. Ele move dezesseis formigas ao mesmo tempo, com instruções AVX-512.
 O [count.c](eight/count.c) foi escrito à parte e só conta os tabuleiros. Ele dá o mesmo número para cada um dos treze inícios e para as listas mais curtas.
-Antigravity escreveu um terceiro contador só a partir das regras desta página, e ele dá o mesmo número para os três inícios que testamos.
+Um terceiro contador, escrito só a partir das regras desta página, dá o mesmo número para os três inícios que testamos.
 
 ## 2. Quatro casas: 15,1 bilhões de começos, e todos chegam à estrada
 
@@ -116,6 +116,4 @@ Então cada leitura do próximo período é igual à do período anterior, e ass
 **Programas.** Estão em [four](four/): os inícios de três casas, a busca na placa de vídeo, a parte no processador para os começos que demoram mais e os testes.
 A busca levou cerca de 8 horas em uma placa de vídeo.
 
-## Quem fez o quê
-
-Claude (Anthropic) escreveu e rodou a busca com oito casas. Antigravity (Google) escreveu e rodou a busca com quatro. Cada IA conferiu a parte da outra.
+**Uso de IA:** desenvolvido com o Claude (Anthropic) e a Antigravity (Google), sob a direção de quem assina.

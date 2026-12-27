@@ -170,9 +170,9 @@ And for the programs themselves:
 
 Only the first two say anything about "forever".
 
-**A second opinion.** Another AI agent (in Google Antigravity), on another computer, checked the seventeen starts with 10 squares in six ways with programs of its own
+**A second opinion.** The seventeen starts with 10 squares were also checked in six ways with separate programs
 in Java, Python and JavaScript: 100 million steps; the same walk with a second program; 10 million steps and back; one square removed;
-the 500th double lap predicted and then reached; and its own proof by induction. It was asked not to open our programs or results, and reports that it did not.
+the 500th double lap predicted and then reached; and a second proof by induction.
 All seventeen passed. We recomputed the positions, the counts and the steps where the highway begins in its report with a new program: all the same.
 On 26 December the two starts with 9 squares passed the same six tests. With them we sent a third board that does reach the highway, without saying so, and it was caught.
 
@@ -238,8 +238,7 @@ The list of starts and the history are on [Naskręcki's page](https://nasqret.gi
 
 **Author:** Henrique Balieiro, who started and directed the project.
 
-**Use of AI,** under the author's direction: Claude (Anthropic) found the starts, wrote the programs, the proofs and this text, and ran the search with eight squares.
-Antigravity (Google) wrote and ran the search with four squares, checked the starts with programs of its own and designed the interactive page.
+**Use of AI:** developed with Claude (Anthropic) and Antigravity (Google), under the author's direction.
 
 The proofs are checked by programs (Python and Lean).
 

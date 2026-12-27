@@ -115,7 +115,7 @@ Dobrar o quadrado desse jeito foi ideia de Benjamin Gundersen, para a própria f
 
 - `prove_squares.py` prova os 89 começos. `check_squares.py` não usa nada dele: roda cada começo do jeito comum, e 15.802 ciclos saem exatamente como em squares.csv, no número de passos e no tamanho da caixa.
   Com um terceiro programa colocamos as faixas mais 1, 2, 5 e 12 vezes, rodamos um ciclo e comparamos o desenho inteiro. Bateu nos 89.
-- Antes da publicação, a Antigravity, uma IA do Google, percorreu o argumento e o programa da prova e, com um programa próprio, rodou quatro dos começos, por 100 ciclos cada um.
+- O argumento e o programa da prova também passaram por uma revisão à parte, e quatro dos começos foram rodados por 100 ciclos cada um com outro programa.
 - Os 89 também estão provados no Lean, com os números de squares.csv: um passo a partir do qual cada um é regular, os passos de cada ciclo e a caixa exata de cada ciclo.
   A caixa do Lean deixa de fora a última casa, onde começa o ciclo seguinte, e por isso tem uma coluna a menos que a de squares.csv.
   Como teste, demos à verificação do Lean quatro conjuntos de números com um erro cada, e ela recusou todos ([Controls.lean](lean/Controls.lean)).
@@ -141,8 +141,7 @@ Não achamos prova anterior para a LRRR, nem para nenhuma das duas a partir de u
 
 **Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto.
 
-**Uso de IA,** sob essa condução: Antigravity (Google) viu os primeiros desses quadrados, em testes com três e quatro cores, e escreveu a prova em Lean.
-Claude (Anthropic) listou os começos, escreveu os programas, a primeira prova e este texto, dividiu em pedaços as contas longas do Lean e conferiu os 89 arquivos do Lean.
+**Uso de IA:** desenvolvido com o Claude (Anthropic) e a Antigravity (Google), sob a direção de quem assina.
 
 Para citar o artigo:
 

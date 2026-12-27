@@ -1,5 +1,5 @@
 /* A fixed beginning plus K more black squares, added in every way; then each board walks on until it is dropped.
-   Sixteen ants walk together (AVX-512) on boards of 128 x 128 bits. Written by Claude.
+   Sixteen ants walk together (AVX-512) on boards of 128 x 128 bits.
 
    Langton's ant starts at (0,0) facing north. White: turn right. Black: turn left. Flip the square, move one step.
    Each new square is a white square at the moment the ant reads it for the first time, at most H steps after the one before and at step TMAX at the latest.

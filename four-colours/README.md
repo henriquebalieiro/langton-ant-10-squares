@@ -115,7 +115,7 @@ Folding the square in this way was Benjamin Gundersen's idea, for Langton's own 
 
 - `prove_squares.py` proves all 89 starts. `check_squares.py` shares nothing with it: it runs each start the plain way, and 15,802 cycles come out exactly as in squares.csv, both the number of steps and the size of the box.
   With a third program we put the strips in 1, 2, 5 and 12 more times, ran one cycle, and compared the whole picture. It agreed for all 89.
-- Before this was published, Antigravity, an AI by Google, went through the argument and the proof program, and ran four of the starts for 100 cycles each with a program of its own.
+- The argument and the proof program were also reviewed separately, and four of the starts were run for 100 cycles each with another program.
 - The 89 are also proved in Lean, with the numbers of squares.csv: a step from which each is regular, the steps in every cycle, and the exact box of every cycle.
   The box in Lean leaves out the last cell, where the next cycle begins, so it is one column narrower than in squares.csv.
   As a test, we gave the check in Lean four sets of numbers with one mistake each, and it turned them all down ([Controls.lean](lean/Controls.lean)).
@@ -141,8 +141,7 @@ We found no earlier proof for LRRR, and none for either rule from a single paint
 
 **Author:** Henrique Balieiro, who started and directed the project.
 
-**Use of AI,** under the author's direction: Antigravity (Google) saw the first of these squares, in tests with three and four colours, and wrote the Lean proof.
-Claude (Anthropic) listed the starts, wrote the programs, the first proof and this text, split the long Lean runs into pieces, and checked the 89 Lean files.
+**Use of AI:** developed with Claude (Anthropic) and Antigravity (Google), under the author's direction.
 
 To cite the paper:
 
