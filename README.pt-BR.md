@@ -236,9 +236,7 @@ A lista de começos e a história estão na [página de Naskręcki](https://nasq
 
 ## Autoria e uso de IA
 
-**Autoria:** Henrique Balieiro ("Clark"), que iniciou e conduziu o projeto: pediu que a busca seguisse abaixo de dez casas,
-até onde desse, e pediu, antes de qualquer publicação, dez conferências por métodos diferentes e pelo menos mais cinco por uma segunda IA.
-Também pediu o registro exato dos horários das descobertas e aprovou o que foi publicado.
+**Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto.
 
 **Uso de IA,** sob essa condução: Claude (Anthropic) achou os começos, escreveu os programas, as provas e este texto, e rodou a busca com oito casas.
 Antigravity (Google) escreveu e rodou a busca com quatro casas, conferiu os começos com programas próprios e desenhou a página interativa.

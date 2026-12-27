@@ -125,7 +125,7 @@ Procuramos uma prova anterior para LRRR ou RLRR e não achamos. Se você conhece
 
 ## Autoria e uso de IA
 
-**Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto, pediu novas perguntas do mesmo tipo e pediu que fosse publicado o que desse para provar.
+**Autoria:** Henrique Balieiro, que iniciou e conduziu o projeto.
 
 **Uso de IA,** sob essa condução: Antigravity (Google) viu os primeiros desses quadrados, em testes com três e quatro cores, em 26 de dezembro de 2026, até as 04:53 UTC, e escreveu a prova em Lean (22:05 UTC).
 Claude (Anthropic) listou os começos (18:17 UTC), escreveu os programas, a primeira prova (18:55 UTC) e este texto, dividiu em pedaços as contas longas do Lean e conferiu os 89 arquivos do Lean (23:32 UTC). (Em Brasília são três horas a menos que em UTC.)

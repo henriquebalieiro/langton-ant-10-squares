@@ -236,9 +236,7 @@ The list of starts and the history are on [Naskręcki's page](https://nasqret.gi
 
 ## Author and use of AI
 
-**Author:** Henrique Balieiro ("Clark"), who started and directed the project: asked for the search to go on below ten squares,
-as far down as it could, and asked, before anything was posted, for ten checks by different methods and at least five more by a second AI.
-Also asked for the times of the discoveries to be recorded exactly, and approved what was published.
+**Author:** Henrique Balieiro, who started and directed the project.
 
 **Use of AI,** under that direction: Claude (Anthropic) found the starts, wrote the programs, the proofs and this text, and ran the search with eight squares.
 Antigravity (Google) wrote and ran the search with four squares, checked the starts with programs of its own and designed the interactive page.

@@ -125,7 +125,7 @@ We looked for an earlier proof for LRRR or RLRR and found none. If you know of o
 
 ## Author and use of AI
 
-**Author:** Henrique Balieiro, who started and directed the project, asked for new questions of the same kind, and asked for what could be proved to be published.
+**Author:** Henrique Balieiro, who started and directed the project.
 
 **Use of AI,** under that direction: Antigravity (Google) saw the first of these squares, in tests with three and four colours on 26 December 2026, by 04:53 UTC, and wrote the Lean proof (22:05 UTC).
 Claude (Anthropic) listed the starts (18:17 UTC), wrote the programs, the first proof (18:55 UTC) and this text, split the long Lean runs into pieces, and checked the 89 Lean files (23:32 UTC).
