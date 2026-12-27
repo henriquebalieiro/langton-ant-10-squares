@@ -15,7 +15,7 @@ In December 2026 Benjamin Gundersen found the first finite start from which it n
 This page has two starts with 9 black squares and seventeen with 10. From none of them does the ant ever build the highway.
 Each has a proof checked by Lean 4.
 
-**New: [four colours](four-colours/README.md).** For two ants with four colours, a single painted cell is enough: they draw a square that grows for ever. All 89 starts are proved in Lean.
+**New: [four colours](four-colours/README.md).** For two ants with four colours, a single painted cell is enough: they draw a square that grows for ever. All 89 starts are proved in Lean. [Paper on Zenodo](https://doi.org/10.5281/zenodo.25671873), in English and Portuguese.
 
 **Nine squares.** Our two starts came up on 26 December 2026, at 03:12 and 03:17 UTC. [The first start with 9 squares](https://nasqret.github.io/langton/#9),
 by Bartosz Naskręcki, had been published at 02:27 UTC that day, and ours grew out of it: we kept its first five squares, in the order in which the ant reaches them,
@@ -247,6 +247,11 @@ To cite the paper:
 
 > Henrique Balieiro. *Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway.* Hexagon 2612.08547, 26 December 2026.
 > https://hexagonmath.org/2612.08547
+
+To cite the paper on four colours:
+
+> Henrique Balieiro. *Four-colour Langton ants and one painted cell: 89 squares that grow for ever.* Zenodo, 26 December 2026.
+> https://doi.org/10.5281/zenodo.25671873
 
 To cite this page:
 

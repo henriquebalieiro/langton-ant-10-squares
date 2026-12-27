@@ -4,6 +4,8 @@
 
 Henrique Balieiro, 26 December 2026
 
+**[Paper on Zenodo: 10.5281/zenodo.25671873](https://doi.org/10.5281/zenodo.25671873)** — this page as a PDF, in English and Portuguese, with the programs and the Lean proofs.
+
 ![Two squares drawn by the ant. The left one, by rule LRRR, is full. The right one, by rule RLRR, is hollow. Both have lines from the centre to the corners.](squares.png)
 
 *Left: rule LRRR after 60,000 steps, from a painted cell of colour 3 at (1,-5). Right: rule RLRR after 120,000 steps, from a painted cell of colour 3 at (1,0).
@@ -141,5 +143,10 @@ We found no earlier proof for LRRR, and none for either rule from a single paint
 
 **Use of AI,** under the author's direction: Antigravity (Google) saw the first of these squares, in tests with three and four colours, and wrote the Lean proof.
 Claude (Anthropic) listed the starts, wrote the programs, the first proof and this text, split the long Lean runs into pieces, and checked the 89 Lean files.
+
+To cite the paper:
+
+> Henrique Balieiro. *Four-colour Langton ants and one painted cell: 89 squares that grow for ever.* Zenodo, 26 December 2026.
+> https://doi.org/10.5281/zenodo.25671873
 
 The programs, the proofs and this text are under the [MIT licence](https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE).

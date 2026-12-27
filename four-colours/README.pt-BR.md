@@ -4,6 +4,8 @@
 
 Henrique Balieiro, 26 de dezembro de 2026
 
+**[Artigo no Zenodo: 10.5281/zenodo.25671873](https://doi.org/10.5281/zenodo.25671873)** — esta página em PDF, em inglês e português, com os programas e as provas em Lean.
+
 ![Dois quadrados desenhados pela formiga. O da esquerda, da regra LRRR, é cheio. O da direita, da regra RLRR, é oco. Nos dois há linhas do centro até os cantos.](squares.png)
 
 *À esquerda: regra LRRR depois de 60.000 passos, com uma casa pintada da cor 3 em (1,-5). À direita: regra RLRR depois de 120.000 passos, com uma casa pintada da cor 3 em (1,0).
@@ -141,5 +143,10 @@ Não achamos prova anterior para a LRRR, nem para nenhuma das duas a partir de u
 
 **Uso de IA,** sob essa condução: Antigravity (Google) viu os primeiros desses quadrados, em testes com três e quatro cores, e escreveu a prova em Lean.
 Claude (Anthropic) listou os começos, escreveu os programas, a primeira prova e este texto, dividiu em pedaços as contas longas do Lean e conferiu os 89 arquivos do Lean.
+
+Para citar o artigo:
+
+> Henrique Balieiro. *Four-colour Langton ants and one painted cell: 89 squares that grow for ever.* Zenodo, 26 de dezembro de 2026.
+> https://doi.org/10.5281/zenodo.25671873
 
 Os programas, as provas e este texto estão sob a [licença MIT](https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE).
