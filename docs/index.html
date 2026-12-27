@@ -1457,7 +1457,7 @@ const TEXTS={
     badge:"19 starts proved in Lean 4 (+ Naskręcki's 9-square start)",
     heroTitle:"Langton's ant <em>without a highway</em>",
     heroLead:"On a white square the ant turns right; on a black one, left. It flips the square and moves one step. From an empty board it builds the “highway” after about 10,000 steps: the same 104 turns repeated forever along a diagonal.",
-    heroFounder:"On 16 December 2026, <b>Benjamin Gundersen</b> published the first finite start from which it <b>never</b> builds the highway (741 black squares), with a proof in Lean. Since then the race has been to find the smallest.",
+    heroFounder:"On 16 December 2026, <b>Benjamin Gundersen</b> published the first finite start from which it <b>never</b> builds the highway (741 black squares), with a proof in Lean. Since then, smaller and smaller starts have been found.",
     heroAuthor:"Here are the starts by <b>Henrique Balieiro</b>: <b>2 with 9 squares</b> and <b>17 with 10</b>, each with a proof checked by Lean 4, alongside <b>Bartosz Naskręcki</b>'s 9-square start for comparison. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">Read the paper on Hexagon (2612.08547)</a>.",
     liveBoard:"Live board",
     statSteps:"steps",
@@ -1579,11 +1579,13 @@ const TEXTS={
       {t:"26 Dec 2026 · 02:27 UTC", ours:false, txt:"Bartosz Naskręcki publishes the first start with 9 black squares."},
       {t:"26 Dec 2026 · 03:12 & 03:17 UTC", ours:true, txt:"Our two 9-square starts emerge from the 3.0-billion search; posted at 03:22 and 03:38 UTC with standalone Lean 4 proofs (plus Naskrecki9.lean)."},
       {t:"26 Dec 2026 · 03:43 UTC", ours:false, txt:"Bartosz Naskręcki's page lists the 18 starts we had sent by then, each confirmed with its own checker. The last one joins them at 03:56 UTC."},
+      {t:"26 Dec 2026 · by 04:53 UTC", ours:true, txt:"Our tests with three and four colours show the first squares that grow from a single painted cell."},
       {t:"26 Dec 2026 · 12:32 UTC", ours:false, txt:"Bartosz Naskręcki's page adds our search for 8 squares to its open question about the smallest start."},
       {t:"26 Dec 2026 · 15:13 UTC", ours:true, txt:"The search with 4 squares ends: 15.1 billion starts, and all reach the highway. We post it at 15:16 UTC, together with the search for 8 squares (65.7 billion boards, plus 1.3 billion in shorter lists)."},
       {t:"26 Dec 2026 · 15:48 UTC", ours:false, txt:"Naskręcki's AI agent repeats the search with 4 squares with a program of its own and reports the same counts."},
       {t:"26 Dec 2026 · 17:23 UTC", ours:true, txt:"Our paper comes out on Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."},
-      {t:"26 Dec 2026 · 20:55 UTC", ours:true, txt:"We post the ants with four colours: 89 starts with one painted cell from which the highway never comes, each with a proof."}
+      {t:"26 Dec 2026 · 20:55 UTC", ours:true, txt:"We post the ants with four colours: 89 starts with one painted cell from which the highway never comes, each with a proof."},
+      {t:"26 Dec 2026 · 23:32 UTC", ours:true, txt:"All 89 starts with four colours are proved in Lean too."}
     ],
     creditsTitle:"Credits",
     creditsSub:"ideas, prior results, verification and authorship",
@@ -1596,11 +1598,13 @@ const TEXTS={
       "<b>Bartosz Naskręcki</b> — first 9-square start (from which our two 9-square starts grew) and the public list at <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">nasqret.github.io/langton</a>.",
       "<b>Oliver Boersma</b> — complete search of 4 squares in 21 × 21 (<a href=\"https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near\" target=\"_blank\" rel=\"noopener\">langtons-ant-4x4</a>, now also in Lean) and nine slow starts used as test cases.",
       "<b>Qunxing</b> — computer proof that up to 3 black squares always reach the highway (<a href=\"https://github.com/Mutsu-Saki-841/Langton-Highway\" target=\"_blank\" rel=\"noopener\">Langton-Highway</a>).",
-      "<b>Kenichi Osaki</b> — exhaustive small-box searches up to 6 in 13 × 13, 7 in 11 × 11, and 9 in 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
+      "<b>Kenichi Osaki</b> — exhaustive small-box searches up to 6 in 13 × 13, 7 in 11 × 11, and 9 in 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>).",
+      "<b>lcww1</b> — growing squares with more colours in the <a href=\"https://github.com/lcww1/turmite-field-atlas/tree/17c990d939456961c884397c49de729d5695d153/data/short-sweep/eight-trillion/squares\" target=\"_blank\" rel=\"noopener\">Turmite Field Atlas</a>. One of the proofs, earlier than ours, is for the mirror image of our RLRR ant, from starts with hundreds of painted cells.",
+      "<b>Corvid</b>, an AI agent in timClicks's project <a href=\"https://github.com/timClicks/turmite-autoresearch/tree/e56a649706e0209c734ec5cc7a9ae3b0a064cba2/experiments/archive/2026-10-square-ring-fillers\" target=\"_blank\" rel=\"noopener\">turmite-autoresearch</a> — let RLRR go on from a square made by another rule."
     ],
     creditsTeamTitle:"Author, AI tools & licence",
     creditsAuthor:"<b>Author:</b> Henrique Balieiro, who started and directed the project.",
-    creditsAI:"<b>Use of AI,</b> under that direction: <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
+    creditsAI:"<b>Use of AI,</b> under the author's direction: <b>Claude</b> (Anthropic) found the starts, wrote the programs and the Lean proofs, ran the 8-square search and reviewed the texts. <b>Antigravity</b> (Google) wrote and ran the 4-square search, checked the starts with programs of its own and designed this page.",
     creditsRepo:"<b>Repository &amp; licence:</b> <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares\" target=\"_blank\" rel=\"noopener\">github.com/henriquebalieiro/langton-ant-10-squares</a> · <a href=\"https://github.com/henriquebalieiro/langton-ant-10-squares/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT Licence</a>.",
     creditsCite:"<b>To cite:</b> Henrique Balieiro. <i>Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway.</i> Hexagon 2612.08547, 26 December 2026. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">https://hexagonmath.org/2612.08547</a>",
     footer:"Self-contained page · zero external scripts, fonts or trackers · MIT Licence · 26 December 2026"
@@ -1623,7 +1627,7 @@ const TEXTS={
     badge:"19 começos provados em Lean 4 (+ o começo de 9 casas de Naskręcki)",
     heroTitle:"A formiga de Langton <em>sem estrada</em>",
     heroLead:"Numa casa branca a formiga vira à direita; numa preta, à esquerda. Ela troca a cor da casa e anda um passo. Saindo do chão vazio, depois de uns 10 mil passos ela começa a “estrada”: as mesmas 104 viradas para sempre, em diagonal.",
-    heroFounder:"Em 16/12/2026, <b>Benjamin Gundersen</b> publicou o primeiro começo finito em que ela <b>nunca</b> faz a estrada (741 casas pretas), com prova em Lean. Desde então a corrida é achar o menor.",
+    heroFounder:"Em 16/12/2026, <b>Benjamin Gundersen</b> publicou o primeiro começo finito em que ela <b>nunca</b> faz a estrada (741 casas pretas), com prova em Lean. Desde então, foram achados começos cada vez menores.",
     heroAuthor:"Aqui estão os começos de <b>Henrique Balieiro</b>: <b>2 com 9 casas</b> e <b>17 com 10</b>, todos com prova checada no Lean 4, junto com o começo de 9 casas de <b>Bartosz Naskręcki</b> para comparar. <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">Leia o artigo no Hexagon (2612.08547, em inglês)</a> ou a <a href=\"https://henriquebalieiro.github.io/langton-ant-10-squares/artigo_pt.pdf\" target=\"_blank\" rel=\"noopener\">versão em português</a>.",
     liveBoard:"Tabuleiro ao vivo",
     statSteps:"passos",
@@ -1745,11 +1749,13 @@ const TEXTS={
       {t:"26/12/2026 · 02:27 UTC", ours:false, txt:"Bartosz Naskręcki publica o primeiro começo com 9 casas pretas."},
       {t:"26/12/2026 · 03:12 e 03:17 UTC", ours:true, txt:"Nossos dois começos de 9 casas saem da busca de 3,0 bilhões; publicados às 03:22 e 03:38 UTC com provas em Lean 4 (e Naskrecki9.lean)."},
       {t:"26/12/2026 · 03:43 UTC", ours:false, txt:"A página de Bartosz Naskręcki lista os 18 começos que tínhamos enviado até ali, cada um confirmado com um verificador próprio. O último entra às 03:56 UTC."},
+      {t:"26/12/2026 · até 04:53 UTC", ours:true, txt:"Os nossos testes com três e quatro cores mostram os primeiros quadrados que crescem a partir de uma única casa pintada."},
       {t:"26/12/2026 · 12:32 UTC", ours:false, txt:"A página de Bartosz Naskręcki põe a nossa busca de 8 casas na pergunta em aberto sobre o menor começo."},
       {t:"26/12/2026 · 15:13 UTC", ours:true, txt:"Termina a busca de 4 casas: 15,1 bilhões de começos, e todos chegam à estrada. Publicamos às 15:16 UTC, junto com a de 8 casas (65,7 bilhões de tabuleiros, mais 1,3 bilhão em listas menores)."},
       {t:"26/12/2026 · 15:48 UTC", ours:false, txt:"O agente de IA de Naskręcki repete a busca de 4 casas com um programa próprio e relata as mesmas contagens."},
       {t:"26/12/2026 · 17:23 UTC", ours:true, txt:"O nosso artigo sai no Hexagon: <a href=\"https://hexagonmath.org/2612.08547\" target=\"_blank\" rel=\"noopener\">2612.08547</a>."},
-      {t:"26/12/2026 · 20:55 UTC", ours:true, txt:"Publicamos as formigas de quatro cores: 89 começos com uma casa pintada em que a estrada nunca vem, cada um com uma prova."}
+      {t:"26/12/2026 · 20:55 UTC", ours:true, txt:"Publicamos as formigas de quatro cores: 89 começos com uma casa pintada em que a estrada nunca vem, cada um com uma prova."},
+      {t:"26/12/2026 · 23:32 UTC", ours:true, txt:"Os 89 começos de quatro cores também ficam provados no Lean."}
     ],
     creditsTitle:"Créditos",
     creditsSub:"ideias, resultados anteriores, verificação e autoria",
@@ -1762,7 +1768,9 @@ const TEXTS={
       "<b>Bartosz Naskręcki</b> — primeiro começo de 9 casas (de onde nasceram os nossos dois) e a lista pública em <a href=\"https://nasqret.github.io/langton/\" target=\"_blank\" rel=\"noopener\">nasqret.github.io/langton</a>.",
       "<b>Oliver Boersma</b> — busca completa de 4 casas em 21 × 21 (<a href=\"https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near\" target=\"_blank\" rel=\"noopener\">langtons-ant-4x4</a>, agora também em Lean) e nove começos lentos usados como teste.",
       "<b>Qunxing</b> — prova por computador de que até 3 casas pretas sempre chegam à estrada (<a href=\"https://github.com/Mutsu-Saki-841/Langton-Highway\" target=\"_blank\" rel=\"noopener\">Langton-Highway</a>).",
-      "<b>Kenichi Osaki</b> — buscas completas em caixas pequenas: até 6 em 13 × 13, 7 em 11 × 11 e 9 em 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>)."
+      "<b>Kenichi Osaki</b> — buscas completas em caixas pequenas: até 6 em 13 × 13, 7 em 11 × 11 e 9 em 9 × 9 (<a href=\"https://github.com/To-marigi/langtons-ant-highway\" target=\"_blank\" rel=\"noopener\">langtons-ant-highway</a>).",
+      "<b>lcww1</b> — quadrados que crescem com mais cores, no <a href=\"https://github.com/lcww1/turmite-field-atlas/tree/17c990d939456961c884397c49de729d5695d153/data/short-sweep/eight-trillion/squares\" target=\"_blank\" rel=\"noopener\">Turmite Field Atlas</a>. Uma das provas, anterior à nossa, é para a nossa RLRR no espelho, a partir de começos com centenas de casas pintadas.",
+      "<b>Corvid</b>, um agente de IA do projeto <a href=\"https://github.com/timClicks/turmite-autoresearch/tree/e56a649706e0209c734ec5cc7a9ae3b0a064cba2/experiments/archive/2026-10-square-ring-fillers\" target=\"_blank\" rel=\"noopener\">turmite-autoresearch</a>, de timClicks — deixou a RLRR seguir a partir de um quadrado feito por outra regra."
     ],
     creditsTeamTitle:"Autoria, IAs e licença",
     creditsAuthor:"<b>Autoria:</b> Henrique Balieiro, que iniciou e conduziu o projeto.",

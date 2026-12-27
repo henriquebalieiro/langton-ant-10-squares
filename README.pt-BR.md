@@ -22,7 +22,7 @@ de Bartosz Naskręcki, tinha sido publicado às 02:27 UTC daquele dia, e os noss
 e procuramos outras quatro para acrescentar.
 
 **Dez casas.** Achamos os começos 1 a 14 por conta própria em 25 de dezembro de 2026, entre 07:41 e 07:58 UTC, o número 15 às 13:01 UTC, o número 16 às 17:36 UTC
-e o número 17 por volta das 18:57 UTC. offroad-ant publicou os dois primeiros começos com 10 casas às 10:31 UTC daquele dia, enquanto ainda conferíamos os nossos quatorze primeiros,
+e o número 17 por volta das 18:57 UTC. offroad-ant publicou os dois primeiros começos com 10 casas às 10:31 UTC daquele dia,
 e pode muito bem ter achado esses dois ainda antes. Os nossos dezessete são todos diferentes deles. Os dezenove começam pelas mesmas três casas,
 na ordem em que a formiga chega a elas: (2,0) (3,3) (-2,1).
 

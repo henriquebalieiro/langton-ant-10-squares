@@ -22,7 +22,7 @@ by Bartosz Naskręcki, had been published at 02:27 UTC that day, and ours grew o
 and searched for four others to add.
 
 **Ten squares.** We found starts 1 to 14 on our own on 25 December 2026, between 07:41 and 07:58 UTC, number 15 at 13:01 UTC, number 16 at 17:36 UTC
-and number 17 around 18:57 UTC. offroad-ant published the first two starts with 10 squares at 10:31 UTC that day, while we were still checking our first fourteen,
+and number 17 around 18:57 UTC. offroad-ant published the first two starts with 10 squares at 10:31 UTC that day,
 and may well have found them even earlier. All seventeen are different from those two. All nineteen begin with the same three squares,
 in the order in which the ant reaches them: (2,0) (3,3) (-2,1).
 
@@ -238,7 +238,7 @@ The list of starts and the history are on [Naskręcki's page](https://nasqret.gi
 
 **Author:** Henrique Balieiro, who started and directed the project.
 
-**Use of AI,** under that direction: Claude (Anthropic) found the starts, wrote the programs, the proofs and this text, and ran the search with eight squares.
+**Use of AI,** under the author's direction: Claude (Anthropic) found the starts, wrote the programs, the proofs and this text, and ran the search with eight squares.
 Antigravity (Google) wrote and ran the search with four squares, checked the starts with programs of its own and designed the interactive page.
 
 The proofs are checked by programs (Python and Lean).

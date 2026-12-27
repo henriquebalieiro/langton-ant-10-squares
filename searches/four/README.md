@@ -17,7 +17,7 @@ These programs check every start of four black squares in the search family defi
 
 ## Hardware and memory requirements
 
-- **GPU:** NVIDIA CUDA GPU (tested on one card, `sm_120`, about 8 hours for the full run). Uses **~1.0 GB VRAM** (plus ~32 MB for the pending buffer). For another GPU architecture, pass the matching `arch="sm_XX"` (or `"compute_XX"`) to `CudaFour(...)` in `cuda_four.py`.
+- **GPU:** NVIDIA CUDA GPU (about 8 hours for the full run on one graphics card). Uses **~1.0 GB VRAM** (plus ~32 MB for the pending buffer). The program asks the card for its architecture. To compile for another one, pass `arch="sm_XX"` (or `"compute_XX"`) to `CudaFour(...)` in `cuda_four.py`.
 - **CPU & RAM:** Up to 4 threads for `gen_triples` and `sim_cpu`; about **1–2 GB RAM** and **~400 MB disk** (`triples.bin` + `pend_gpu.bin`).
 - **Environment:** Written for Windows (uses `<windows.h>`, `nvcuda.dll`, and `nvrtc64_120_0.dll` from Python package `nvidia-cuda-nvrtc-cu12`, plus `numpy`).
 

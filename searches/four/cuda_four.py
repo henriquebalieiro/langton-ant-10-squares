@@ -132,7 +132,7 @@ def _chk(res, msg="CUDA"):
 
 
 class CudaFour:
-    def __init__(self, blocks=48, threads=512, arch="sm_120",
+    def __init__(self, blocks=48, threads=512, arch=None,
                  child_burst=64, undo_burst=128, parent_burst=64,
                  pend_cap=2_000_000):
         self.blocks = blocks
@@ -147,6 +147,11 @@ class CudaFour:
         _chk(self.cu.cuInit(0), "cuInit")
         self.dev = ctypes.c_int(0)
         _chk(self.cu.cuDeviceGet(ctypes.byref(self.dev), 0), "cuDeviceGet")
+        if arch is None:  # ask the card which architecture it has (attributes 75 and 76: major and minor)
+            v = [ctypes.c_int(0), ctypes.c_int(0)]
+            for i in range(2):
+                _chk(self.cu.cuDeviceGetAttribute(ctypes.byref(v[i]), 75 + i, self.dev), "cuDeviceGetAttribute")
+            arch = f"sm_{v[0].value}{v[1].value}"
         self.ctx = ctypes.c_void_p()
         _chk(self.cu.cuCtxCreate_v2(ctypes.byref(self.ctx), 0, self.dev), "cuCtxCreate")
 

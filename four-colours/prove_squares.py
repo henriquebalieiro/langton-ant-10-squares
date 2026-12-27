@@ -3,7 +3,7 @@
 Rule word over {R, L}: on a cell of colour c the ant turns by letter c, the colour becomes c + 1 (mod 4), and the ant moves
 one cell. It starts at (0, 0) facing north. The floor has colour 0, except for one painted cell.
 
-usage: python prove_squares.py                       proves every start in squares.csv (about a minute on eight cores)
+usage: python prove_squares.py                       proves every start in squares.csv (a few seconds)
        python prove_squares.py LRRR 2 1 -2           one start: rule, colour, x, y
 
 Why a finite check is enough (README.md says it at more length). Let X be the picture when the ant enters a new eastern
